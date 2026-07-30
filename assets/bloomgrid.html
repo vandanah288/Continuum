@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloomgrid — Continuum</title>
+<meta name="description" content="Bloomgrid: forty-two living towers wrapped in engineered moss and solar-reactive glass, with vertical farms threaded through every floor. Explore the district map and a tower in section.">
+<meta name="theme-color" content="#03070b">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='none' stroke='%235cffab' stroke-width='2.5'/><circle cx='16' cy='7' r='3' fill='%23ffc96b'/></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="nav is-stuck">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Continuum — home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="10" fill="none" stroke="#5cffab" stroke-width="1.6" opacity=".85"/>
+        <circle cx="16" cy="16" r="5"  fill="none" stroke="#4de8ff" stroke-width="1.4" opacity=".9"/>
+        <circle cx="16" cy="6"  r="2.6" fill="#ffc96b"/>
+        <circle cx="16" cy="16" r="2"  fill="#5cffab"/>
+      </svg>
+      Continuum
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links" id="nav-menu">
+        <li><a class="nav__link" href="index.html">Home</a></li>
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="explore.html">Explore</a></li>
+        <li><a class="nav__link" href="neon-transit.html">Neon Transit</a></li>
+        <li><a class="nav__link" href="synapselink.html">SynapseLink</a></li>
+        <li><a class="nav__link" href="bloomgrid.html" aria-current="page">Bloomgrid</a></li>
+        <li><a class="nav__link" href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+
+<main id="main">
+
+<!-- ================= PAGE HERO ================= -->
+<section class="page-hero">
+  <div class="shell">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Continuum</a> <span aria-hidden="true">/</span> <span>Bloomgrid</span>
+    </nav>
+
+    <div class="page-hero__grid">
+      <div>
+        <span class="badge"><i class="dot"></i> System 01 · Growing</span>
+        <h1 style="margin-top:1.2rem">Bloomgrid</h1>
+        <p style="font-size:1.14rem; color:var(--ink-soft); max-width:56ch">
+          Forty-two living towers on a reclaimed delta. Engineered moss on the north faces,
+          solar-reactive glass on the south, farm decks threaded through the middle where offices
+          used to be. The district does not consume its region — it feeds it.
+        </p>
+        <div class="stage__actions" style="margin-top:2rem">
+          <a class="link-arrow" href="#districts">
+            <span class="link-arrow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v12M3 9l5 5 5-5"/></svg></span>
+            <span class="link-arrow__text">Explore the district map</span>
+          </a>
+          <a class="link-arrow link-arrow--gold" href="#tower">
+            <span class="link-arrow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+            <span class="link-arrow__text">Open a tower in section</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h2 class="panel__title">District vitals</h2>
+          <span class="badge"><i class="dot"></i> Live</span>
+        </div>
+        <div class="grid" style="gap:1.2rem">
+          <div class="metric">
+            <span class="metric__label">CO₂ uptake today</span>
+            <span class="metric__value is-bio" id="bg-co2">—</span>
+            <div class="bar"><div class="bar__fill" id="bg-co2-bar"></div></div>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Façade harvest</span>
+            <span class="metric__value is-gold" id="bg-solar">—</span>
+            <div class="bar"><div class="bar__fill is-gold" id="bg-solar-bar"></div></div>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Water loop efficiency</span>
+            <span class="metric__value is-cyan" id="bg-water">—</span>
+            <div class="bar"><div class="bar__fill is-cyan" id="bg-water-bar"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DISTRICT MAP ================= -->
+<section class="band bleed" id="districts">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow">Interactive district</span>
+      <h2>Six quarters, one organism</h2>
+      <p>Select a quarter on the plan — or from the shortcuts — to see what grows there, how many towers it holds and what it returns to the district.</p>
+    </div>
+
+    <div class="map-wrap reveal">
+      <div>
+        <div class="map-stage">
+          <svg id="district-map" viewBox="0 0 800 560" role="application"
+               aria-label="Bloomgrid district plan. Interactive quarter selector.">
+            <defs>
+              <pattern id="bgGridPat" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0V40" fill="none" stroke="#5cffab" stroke-opacity=".07"/>
+              </pattern>
+              <radialGradient id="bgHalo" cx="50%" cy="45%">
+                <stop offset="0%" stop-color="#0f6b48" stop-opacity=".4"/>
+                <stop offset="100%" stop-color="#04110c" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <rect width="800" height="560" fill="#04110c"/>
+            <rect width="800" height="560" fill="url(#bgGridPat)"/>
+            <rect width="800" height="560" fill="url(#bgHalo)"/>
+
+            <!-- water -->
+            <path d="M-10 486 C150 452 260 520 400 484 C540 448 660 512 810 476 L810 570 L-10 570 Z"
+                  fill="#062b32" stroke="#0f5a5f" opacity=".9"/>
+
+            <!-- quarters -->
+            <g id="quarters">
+              <polygon class="map-district" data-quarter="marsh"   tabindex="0" role="button"
+                       aria-label="Saltmarsh Quarter" points="60,300 210,250 250,400 90,450"/>
+              <polygon class="map-district" data-quarter="verdigris" tabindex="0" role="button"
+                       aria-label="Verdigris Quarter" points="210,250 380,210 410,350 250,400"/>
+              <polygon class="map-district" data-quarter="spire"    tabindex="0" role="button"
+                       aria-label="Spire Core" points="380,210 540,200 560,340 410,350"/>
+              <polygon class="map-district" data-quarter="farms"    tabindex="0" role="button"
+                       aria-label="North Farms" points="250,60 470,50 540,200 380,210 230,180"/>
+              <polygon class="map-district" data-quarter="lantern"  tabindex="0" role="button"
+                       aria-label="Lantern Quarter" points="540,200 720,190 740,330 560,340"/>
+              <polygon class="map-district" data-quarter="works"    tabindex="0" role="button"
+                       aria-label="Delta Works" points="560,340 740,330 720,450 540,440"/>
+            </g>
+
+            <!-- quarter labels + tower dots injected by bloomgrid.js -->
+            <g id="quarter-labels"></g>
+          </svg>
+
+          <div class="map-legend">
+            <span style="color:#5cffab"><i></i> Living quarter</span>
+            <span style="color:#ffc96b"><i></i> Selected</span>
+            <span style="color:#4de8ff"><i style="background:#0f5a5f"></i> Tidal delta</span>
+            <span style="color:#6f8a88">42 towers · 11.4 M residents</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="map-info panel" aria-live="polite">
+        <div class="panel__head">
+          <h3 class="panel__title map-info__title" id="q-name">Select a quarter</h3>
+          <span class="panel__meta" id="q-code">—</span>
+        </div>
+
+        <p class="map-info__empty" id="q-empty">
+          Each quarter grows a different thing. Tap a polygon on the plan to open its readout —
+          towers, canopy coverage, what it produces and where it links into Neon Transit.
+        </p>
+
+        <div id="q-detail" hidden>
+          <p id="q-desc" style="color:var(--ink-soft)"></p>
+          <dl>
+            <dt>Towers</dt><dd id="q-towers">—</dd>
+            <dt>Canopy</dt><dd id="q-canopy">—</dd>
+            <dt>Grows</dt><dd id="q-crop">—</dd>
+            <dt>Residents</dt><dd id="q-people">—</dd>
+            <dt>Transit</dt><dd id="q-transit">—</dd>
+          </dl>
+          <div class="chip-row" id="q-chips"></div>
+        </div>
+
+        <div style="margin-top:1.5rem; padding-top:1.2rem; border-top:1px solid var(--line-soft)">
+          <span class="panel__meta">All quarters</span>
+          <div class="chip-row" id="q-quick" role="group" aria-label="Quarter shortcuts"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOWER SECTION ================= -->
+<section class="section" id="tower">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow--gold">Anatomy</span>
+      <h2>A living tower, in section</h2>
+      <p>Select a layer to see what it does. Every tower in the district repeats this stack, tuned to its quarter.</p>
+    </div>
+
+    <div class="map-wrap reveal">
+      <div class="map-stage" style="padding:1.4rem">
+        <svg id="tower-svg" viewBox="0 0 420 560" role="img" aria-label="Cross-section of a Bloomgrid tower showing seven functional layers.">
+          <defs>
+            <linearGradient id="twGlass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5cffab" stop-opacity=".35"/>
+              <stop offset="60%" stop-color="#4de8ff" stop-opacity=".18"/>
+              <stop offset="100%" stop-color="#ffc96b" stop-opacity=".22"/>
+            </linearGradient>
+            <linearGradient id="twMoss" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2fd88a"/><stop offset="100%" stop-color="#0a3d29"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="420" height="560" fill="#04110c"/>
+          <circle cx="348" cy="70" r="30" fill="#ffc96b" opacity=".14"/>
+          <circle cx="348" cy="70" r="14" fill="#ffc96b" opacity=".38"/>
+
+          <!-- tower body -->
+          <rect x="120" y="40" width="180" height="480" fill="url(#twGlass)" stroke="#5cffab" stroke-opacity=".35"/>
+          <rect x="120" y="40" width="30" height="480" fill="url(#twMoss)" opacity=".9"/>
+          <rect x="270" y="40" width="30" height="480" fill="#0d2f3d" opacity=".65"/>
+
+          <!-- selectable layer bands -->
+          <g id="tower-bands"></g>
+
+          <!-- ground -->
+          <rect x="60" y="520" width="300" height="10" fill="#0a2018"/>
+          <text x="210" y="548" fill="#6f8a88" font-family="JetBrains Mono, monospace"
+                font-size="11" letter-spacing="3" text-anchor="middle">TOWER 14 — HELIX</text>
+        </svg>
+      </div>
+
+      <div>
+        <div class="layer-list" id="layer-list" role="group" aria-label="Tower layers"></div>
+
+        <div class="panel" style="margin-top:1.2rem" aria-live="polite">
+          <div class="panel__head">
+            <h3 class="panel__title" id="l-name">Select a layer</h3>
+            <span class="panel__meta" id="l-height">—</span>
+          </div>
+          <p id="l-desc" style="color:var(--ink-soft); margin:0">
+            The stack runs from the root cellar at the waterline to the canopy crown 480 metres up.
+            Choose any band — on the section or in the list — to read what it does.
+          </p>
+          <div class="chip-row" id="l-chips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT GROWS ================= -->
+<section class="section section--tight">
+  <div class="shell">
+    <div class="split">
+      <div class="split__side reveal">
+        <span class="eyebrow">Method</span>
+        <h2>How a tower is grown</h2>
+        <p>
+          Construction here is closer to horticulture than to engineering. A structural lattice goes up
+          first; everything after that is seeded, fed and left to establish before the first resident
+          moves in.
+        </p>
+      </div>
+
+      <div class="reveal">
+        <div class="timeline">
+          <div class="timeline__item">
+            <span class="timeline__year">Month 00–04</span>
+            <h3>Lattice</h3>
+            <p>A mycelium-bonded composite frame is printed on site. It carries load within nine days and continues to stiffen for a year as the binder mineralises.</p>
+          </div>
+          <div class="timeline__item">
+            <span class="timeline__year">Month 04–09</span>
+            <h3>Seeding the north face</h3>
+            <p>Engineered <em>Bryum continuum</em> is sprayed onto the shaded flank in a nutrient slurry. Full coverage takes two growing seasons; the moss then maintains itself on rainfall alone.</p>
+          </div>
+          <div class="timeline__item">
+            <span class="timeline__year">Month 06–14</span>
+            <h3>Glazing the south face</h3>
+            <p>Solar-reactive panels are hung in sequence with the moss growth so the tower's thermal balance never swings. Each panel tints, harvests and insulates without a control signal.</p>
+          </div>
+          <div class="timeline__item">
+            <span class="timeline__year">Month 12–20</span>
+            <h3>Farm decks and water</h3>
+            <p>Growing decks are threaded through the middle third and the closed greywater loop is charged. First harvest lands three months before occupancy.</p>
+          </div>
+          <div class="timeline__item">
+            <span class="timeline__year">Month 22</span>
+            <h3>Occupancy</h3>
+            <p>The tower opens only once it runs a net energy and carbon surplus. No Bloomgrid tower has ever opened at a deficit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ + RESIDENCY ================= -->
+<section class="section" id="residency">
+  <div class="shell">
+    <div class="split">
+      <div class="split__side reveal">
+        <span class="eyebrow eyebrow--gold">Residency</span>
+        <h2>Live in a growing tower</h2>
+        <p>
+          Registrations open by quarter as canopy coverage reaches maturity. Tell us how you'd use the
+          space and which quarter suits you — allocation is by lottery among matched applications.
+        </p>
+
+        <div class="acc" style="margin-top:2rem">
+          <div class="acc__item">
+            <h3 style="margin:0"><button class="acc__btn" type="button" aria-expanded="false">
+              Does the moss get into the flats? <span class="acc__icon" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="acc__panel"><div><p>No. The moss substrate sits outside a sealed structural skin and is irrigated from the greywater loop. Residents see it through the glass; it never crosses the envelope.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <h3 style="margin:0"><button class="acc__btn" type="button" aria-expanded="false">
+              What does the glass actually do? <span class="acc__icon" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="acc__panel"><div><p>Three things at once — it tints in proportion to incident light, harvests the fraction it rejects, and traps a still-air gap for insulation. It has no wiring and no control system; the response is a property of the material.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <h3 style="margin:0"><button class="acc__btn" type="button" aria-expanded="false">
+              Can I farm my own deck? <span class="acc__icon" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="acc__panel"><div><p>Every tower reserves two decks for resident allotments. The remaining decks are run by the quarter's growing cooperative, which supplies the district markets.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <h3 style="margin:0"><button class="acc__btn" type="button" aria-expanded="false">
+              Is a SynapseLink required to live here? <span class="acc__icon" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="acc__panel"><div><p>No. Housing, transit and civic services are fully accessible without a lace, by design and by charter.</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <form id="residency-form" data-validate novalidate
+              data-success="Registration received. You'll be entered into the next quarterly allocation and notified either way."
+              data-toast="Residency registration filed with District 07."
+              aria-labelledby="res-title">
+          <h3 class="panel__title" id="res-title" style="margin-bottom:1.4rem">Residency register</h3>
+
+          <div class="field">
+            <label for="rs-name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="rs-name" name="name" type="text" autocomplete="name" required
+                   minlength="2" placeholder="Ada Okonjo" aria-describedby="rs-name-err">
+            <p class="field__error" id="rs-name-err" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="rs-email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="rs-email" name="email" type="email" autocomplete="email" required
+                   data-rule="email" placeholder="you@continuum.city" aria-describedby="rs-email-err">
+            <p class="field__error" id="rs-email-err" role="alert"></p>
+          </div>
+
+          <div class="grid grid--2" style="gap:0 1rem">
+            <div class="field">
+              <label for="rs-quarter">Preferred quarter <span class="req" aria-hidden="true">*</span></label>
+              <select class="select" id="rs-quarter" name="quarter" required aria-describedby="rs-quarter-err"></select>
+              <p class="field__error" id="rs-quarter-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="rs-size">Household <span class="req" aria-hidden="true">*</span></label>
+              <select class="select" id="rs-size" name="size" required aria-describedby="rs-size-err">
+                <option value="">Select…</option>
+                <option>1 person</option><option>2 people</option>
+                <option>3–4 people</option><option>5 or more</option>
+              </select>
+              <p class="field__error" id="rs-size-err" role="alert"></p>
+            </div>
+          </div>
+
+          <fieldset style="border:0;padding:0;margin:0 0 1.05rem">
+            <legend style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.5rem">Interested in</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="checkbox" name="interest" value="Allotment deck" checked><span>Allotment deck</span></label>
+              <label class="choice"><input type="checkbox" name="interest" value="Growing co-op"><span>Growing co-op</span></label>
+              <label class="choice"><input type="checkbox" name="interest" value="Live-work unit"><span>Live-work unit</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="rs-note">Anything we should know?</label>
+            <textarea class="textarea" id="rs-note" name="message" style="min-height:100px"
+                      placeholder="Accessibility needs, timing, quarter preferences…"></textarea>
+            <p class="field__error" id="rs-note-err" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="switch" for="rs-consent">
+              <input type="checkbox" id="rs-consent" name="consent" required
+                     data-required-msg="We need your consent to hold this registration.">
+              <span class="switch__track" aria-hidden="true"></span>
+              <span>I consent to Continuum holding this registration under the District Data Charter.</span>
+            </label>
+            <p class="field__error" id="rs-consent-err" role="alert"></p>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">
+            Register interest <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="band bleed">
+  <div class="shell" style="text-align:center">
+    <div class="statement reveal">
+      <span class="eyebrow eyebrow--cyan" style="justify-content:center">Next</span>
+      <p class="statement__lead">The towers are only the substrate.</p>
+      <p class="statement__body">Every terrace on every tower is a Neon Transit station, and every resident who opts in carries a SynapseLink thread back to both.</p>
+      <div style="display:flex; gap:2rem; justify-content:center; flex-wrap:wrap; margin-top:2rem">
+        <a class="link-arrow link-arrow--cyan" href="neon-transit.html">
+          <span class="link-arrow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+          <span class="link-arrow__text">Discover Neon Transit</span>
+        </a>
+        <a class="link-arrow link-arrow--gold" href="synapselink.html">
+          <span class="link-arrow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+          <span class="link-arrow__text">Discover SynapseLink</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:1rem">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="10" fill="none" stroke="#5cffab" stroke-width="1.6" opacity=".85"/>
+            <circle cx="16" cy="16" r="5"  fill="none" stroke="#4de8ff" stroke-width="1.4" opacity=".9"/>
+            <circle cx="16" cy="6"  r="2.6" fill="#ffc96b"/>
+          </svg>
+          Continuum
+        </a>
+        <p class="footer__note">A living city, an autonomous network and a neural thread — operating as one organism.</p>
+      </div>
+      <div><h4>Systems</h4><ul>
+        <li><a href="bloomgrid.html">Bloomgrid</a></li>
+        <li><a href="neon-transit.html">Neon Transit</a></li>
+        <li><a href="synapselink.html">SynapseLink</a></li>
+      </ul></div>
+      <div><h4>This page</h4><ul>
+        <li><a href="#districts">District map</a></li>
+        <li><a href="#tower">Tower section</a></li>
+        <li><a href="#residency">Residency</a></li>
+      </ul></div>
+      <div><h4>District</h4><ul>
+        <li><a href="index.html#contact">Contact relay</a></li>
+        <li><a href="about.html#pulse">Live pulse</a></li>
+        <li><a href="explore.html">Explore services</a></li>
+      </ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year></span> Continuum Initiative · District 07</span>
+      <span>Speculative fiction. Everything here is imagined.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="bloomgrid.js"></script>
+</body>
+</html>

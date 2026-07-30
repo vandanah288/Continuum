@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the Services — Continuum</title>
+<meta name="description" content="Explore Continuum's three services — Bloomgrid, Neon Transit and SynapseLink. Select one to open it full-screen.">
+<meta name="theme-color" content="#03070b">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='none' stroke='%235cffab' stroke-width='2.5'/><circle cx='16' cy='7' r='3' fill='%23ffc96b'/></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="nav is-stuck">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Continuum — home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="10" fill="none" stroke="#5cffab" stroke-width="1.6" opacity=".85"/>
+        <circle cx="16" cy="16" r="5"  fill="none" stroke="#4de8ff" stroke-width="1.4" opacity=".9"/>
+        <circle cx="16" cy="6"  r="2.6" fill="#ffc96b"/>
+        <circle cx="16" cy="16" r="2"  fill="#5cffab"/>
+      </svg>
+      Continuum
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links" id="nav-menu">
+        <li><a class="nav__link" href="index.html">Home</a></li>
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="explore.html" aria-current="page">Explore</a></li>
+        <li><a class="nav__link" href="neon-transit.html">Neon Transit</a></li>
+        <li><a class="nav__link" href="synapselink.html">SynapseLink</a></li>
+        <li><a class="nav__link" href="bloomgrid.html">Bloomgrid</a></li>
+        <li><a class="nav__link" href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+
+<main id="main">
+
+<section class="section section--tight" style="padding-top:calc(var(--nav-h) + 3rem)">
+  <div class="shell">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Continuum</a> <span aria-hidden="true">/</span> <span>Explore</span>
+    </nav>
+
+    <div class="section-head reveal" style="max-width:64ch">
+      <span class="eyebrow">Three services</span>
+      <h1 style="font-size:clamp(2.2rem,1.5rem+2.8vw,3.6rem)">Choose where to begin</h1>
+      <p>
+        Bloomgrid grows the district. Neon Transit moves it. SynapseLink connects the people inside it.
+        Hover to open a panel — select one and it will fill the screen with the full picture.
+      </p>
+    </div>
+  </div>
+
+  <!-- ---- slanted service panels ---- -->
+  <div class="shell" style="width:min(1480px, 96vw)">
+    <div class="slant-stage reveal" id="slant-stage" role="list">
+      <article class="slant-panel" role="listitem" tabindex="0" data-service="bloomgrid"
+               aria-label="Bloomgrid — open details" style="--accent:var(--bio)">
+        <div class="slant-panel__art" data-art="bloomgrid"></div>
+        <div class="slant-panel__veil" aria-hidden="true"></div>
+        <div class="slant-panel__body">
+          <span class="slant-panel__no">Service 01</span>
+          <h2 class="slant-panel__title">Bloomgrid</h2>
+          <p class="slant-panel__line">Forty-two living towers wrapped in engineered moss and solar-reactive glass, with farm decks where offices used to be.</p>
+          <span class="slant-panel__cue">Open <i aria-hidden="true">→</i></span>
+        </div>
+      </article>
+
+      <article class="slant-panel" role="listitem" tabindex="0" data-service="transit"
+               aria-label="Neon Transit — open details" style="--accent:var(--cyan)">
+        <div class="slant-panel__art" data-art="flyingcars"></div>
+        <div class="slant-panel__veil" aria-hidden="true"></div>
+        <div class="slant-panel__body">
+          <span class="slant-panel__no">Service 02</span>
+          <h2 class="slant-panel__title">Neon Transit</h2>
+          <p class="slant-panel__line">Eleven stacked skylanes and 2,400 autonomous pods that reshape the fleet around every request.</p>
+          <span class="slant-panel__cue">Open <i aria-hidden="true">→</i></span>
+        </div>
+      </article>
+
+      <article class="slant-panel" role="listitem" tabindex="0" data-service="synapse"
+               aria-label="SynapseLink — open details" style="--accent:var(--gold)">
+        <div class="slant-panel__art" data-art="synapse"></div>
+        <div class="slant-panel__veil" aria-hidden="true"></div>
+        <div class="slant-panel__body">
+          <span class="slant-panel__no">Service 03</span>
+          <h2 class="slant-panel__title">SynapseLink</h2>
+          <p class="slant-panel__line">A consent-gated neural lace: memory backup, skill downloads, mood tuning and a physician that never sleeps.</p>
+          <span class="slant-panel__cue">Open <i aria-hidden="true">→</i></span>
+        </div>
+      </article>
+    </div>
+
+    <p class="panel__meta" style="text-align:center; margin-top:1.4rem">
+      Select a panel to expand it · <kbd>Tab</kbd> to move between services, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close
+    </p>
+  </div>
+</section>
+
+<!-- ---- comparison strip ---- -->
+<section class="band bleed">
+  <div class="shell">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow eyebrow--gold">At a glance</span>
+      <h2>One ecosystem, three jobs</h2>
+    </div>
+
+    <div class="grid grid--3">
+      <div class="card reveal">
+        <div class="card__icon" aria-hidden="true">✦</div>
+        <h3>It grows</h3>
+        <p>Bloomgrid produces the district's air, food, water and power — and returns a surplus of each to the region around it.</p>
+      </div>
+      <div class="card card--cyan reveal" style="--d:110ms">
+        <div class="card__icon" aria-hidden="true">◈</div>
+        <h3>It moves</h3>
+        <p>Neon Transit runs on that surplus, so movement across the city costs the grid nothing and the rider nothing.</p>
+      </div>
+      <div class="card card--gold reveal" style="--d:220ms">
+        <div class="card__icon" aria-hidden="true">◉</div>
+        <h3>It connects</h3>
+        <p>SynapseLink threads the residents into both — always by consent, always revocable, never required.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2.6rem">
+      <a class="link-arrow" href="about.html" style="justify-content:center">
+        <span class="link-arrow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+        <span class="link-arrow__text">Read what Continuum is</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ---- expanding detail view ---- -->
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+  <div class="detail__art" id="detail-art" aria-hidden="true"></div>
+  <div class="detail__veil" aria-hidden="true"></div>
+  <button class="detail__close" type="button" id="detail-close" aria-label="Close details">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3l10 10M13 3L3 13"/></svg>
+  </button>
+  <div class="detail__scroll">
+    <div class="detail__body" id="detail-body"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:1rem">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="10" fill="none" stroke="#5cffab" stroke-width="1.6" opacity=".85"/>
+            <circle cx="16" cy="16" r="5"  fill="none" stroke="#4de8ff" stroke-width="1.4" opacity=".9"/>
+            <circle cx="16" cy="6"  r="2.6" fill="#ffc96b"/>
+          </svg>
+          Continuum
+        </a>
+        <p class="footer__note">A living city, an autonomous network and a neural thread — operating as one organism.</p>
+      </div>
+      <div><h4>Systems</h4><ul>
+        <li><a href="bloomgrid.html">Bloomgrid</a></li>
+        <li><a href="neon-transit.html">Neon Transit</a></li>
+        <li><a href="synapselink.html">SynapseLink</a></li>
+      </ul></div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="about.html">What Continuum is</a></li>
+        <li><a href="explore.html">Explore services</a></li>
+        <li><a href="about.html#pulse">Live pulse</a></li>
+      </ul></div>
+      <div><h4>District</h4><ul>
+        <li><a href="index.html#contact">Contact relay</a></li>
+        <li><a href="index.html">Home</a></li>
+      </ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year></span> Continuum Initiative · District 07</span>
+      <span>Speculative fiction. Everything here is imagined.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="art.js"></script>
+<script src="explore.js"></script>
+</body>
+</html>

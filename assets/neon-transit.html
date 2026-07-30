@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Transit — Continuum</title>
+<meta name="description" content="Neon Transit: eleven skylanes, 2,400 autonomous pods and a shuttle spine crossing Continuum's District 07 in six minutes. Explore the live network map and plan a route.">
+<meta name="theme-color" content="#03070b">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='none' stroke='%234de8ff' stroke-width='2.5'/><circle cx='16' cy='7' r='3' fill='%23ffc96b'/></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="ambient" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav is-stuck">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Continuum — home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="10" fill="none" stroke="#5cffab" stroke-width="1.6" opacity=".85"/>
+        <circle cx="16" cy="16" r="5"  fill="none" stroke="#4de8ff" stroke-width="1.4" opacity=".9"/>
+        <circle cx="16" cy="6"  r="2.6" fill="#ffc96b"/>
+        <circle cx="16" cy="16" r="2"  fill="#5cffab"/>
+      </svg>
+      Continuum
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="nav__links" id="nav-menu">
+        <li><a class="nav__link" href="index.html">Home</a></li>
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="explore.html">Explore</a></li>
+        <li><a class="nav__link" href="neon-transit.html" aria-current="page">Neon Transit</a></li>
+        <li><a class="nav__link" href="synapselink.html">SynapseLink</a></li>
+        <li><a class="nav__link" href="bloomgrid.html">Bloomgrid</a></li>
+        <li><a class="nav__link" href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+
+<main id="main">
+
+<!-- ================= PAGE HERO ================= -->
+<section class="page-hero">
+  <div class="shell">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Continuum</a> <span aria-hidden="true">/</span> <span>Neon Transit</span>
+    </nav>
+
+    <div class="page-hero__grid">
+      <div>
+        <span class="badge badge--cyan"><i class="dot"></i> System 02 · In service</span>
+        <h1 style="margin-top:1.2rem">Neon Transit</h1>
+        <p style="font-size:1.14rem; color:var(--ink-soft); max-width:56ch">
+          Eleven grade-separated skylanes carry 2,400 autonomous pods above District 07. There is no
+          timetable and no platform. You name a destination, the mesh reserves a corridor, and a pod
+          meets you at the nearest terrace — in a median of seventy-one seconds.
+        </p>
+        <div class="stage__actions" style="margin-top:2rem">
+          <a class="link-arrow link-arrow--cyan" href="#map">
+            <span class="link-arrow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v12M3 9l5 5 5-5"/></svg></span>
+            <span class="link-arrow__text">Open the live map</span>
+          </a>
+          <a class="link-arrow" href="#planner">
+            <span class="link-arrow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+            <span class="link-arrow__text">Plan or book a journey</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h2 class="panel__title">Network status</h2>
+          <span class="badge badge--cyan"><i class="dot"></i> Live</span>
+        </div>
+        <div class="grid" style="gap:1.2rem">
+          <div class="metric">
+            <span class="metric__label">Pods in flight</span>
+            <span class="metric__value is-cyan" id="nt-pods">—</span>
+            <div class="bar"><div class="bar__fill is-cyan" id="nt-pods-bar"></div></div>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Median wait</span>
+            <span class="metric__value is-bio" id="nt-wait">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Lane load</span>
+            <span class="metric__value is-gold" id="nt-load">—</span>
+            <div class="bar"><div class="bar__fill is-gold" id="nt-load-bar"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CANYON SCENE ================= -->
+<section class="section section--tight">
+  <div class="shell">
+    <div class="art art--wide reveal" data-art="flyingcars">
+      <span class="art__caption">Skylane 03 · 23:10 · Lantern Quarter canyon, eastbound</span>
+    </div>
+    <div class="grid grid--4" style="margin-top:1.6rem">
+      <div class="metric reveal"><span class="metric__label">Cruise speed</span><span class="metric__value is-cyan">96 km/h</span></div>
+      <div class="metric reveal" style="--d:90ms"><span class="metric__label">Street-level noise</span><span class="metric__value is-bio">41 dB</span></div>
+      <div class="metric reveal" style="--d:180ms"><span class="metric__label">Lane separation</span><span class="metric__value is-gold">40 m</span></div>
+      <div class="metric reveal" style="--d:270ms"><span class="metric__label">Autonomy stacks</span><span class="metric__value is-cyan">3 voting</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POD ANATOMY ================= -->
+<section class="section" id="pod">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow--cyan">Anatomy</span>
+      <h2>Inside a pod</h2>
+      <p>A Class-B pod in section. Select any part — on the drawing or in the list — to see what it does.</p>
+    </div>
+
+    <div class="map-wrap reveal">
+      <div class="map-stage" style="padding:1.2rem">
+        <svg id="pod-svg" viewBox="0 0 680 440" role="application"
+             aria-label="Cutaway of a Neon Transit pod. Interactive part selector.">
+          <defs>
+            <linearGradient id="podHull" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#12384a"/>
+              <stop offset="55%"  stop-color="#0b2331"/>
+              <stop offset="100%" stop-color="#061620"/>
+            </linearGradient>
+            <linearGradient id="podGlass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%"   stop-color="#9ff3ff" stop-opacity=".6"/>
+              <stop offset="60%"  stop-color="#4de8ff" stop-opacity=".22"/>
+              <stop offset="100%" stop-color="#ffc96b" stop-opacity=".2"/>
+            </linearGradient>
+            <radialGradient id="podThrust">
+              <stop offset="0%"   stop-color="#5cffab" stop-opacity=".75"/>
+              <stop offset="100%" stop-color="#5cffab" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <rect width="680" height="440" fill="#040d12"/>
+          <g stroke="#5cffab" stroke-opacity=".06">
+            <path d="M0 80H680M0 160H680M0 240H680M0 320H680M0 400H680"/>
+            <path d="M80 0V440M160 0V440M240 0V440M320 0V440M400 0V440M480 0V440M560 0V440"/>
+          </g>
+
+          <!-- rotor booms -->
+          <g stroke="#12384a" stroke-width="9" stroke-linecap="round">
+            <path d="M190 216 L150 152"/><path d="M470 216 L512 152"/>
+          </g>
+
+          <!-- ducted rotors -->
+          <g id="pod-rotors">
+            <g>
+              <ellipse cx="150" cy="146" rx="66" ry="19" fill="#071b26" stroke="#4de8ff" stroke-width="2"/>
+              <ellipse cx="150" cy="146" rx="52" ry="13" fill="none" stroke="#4de8ff" stroke-opacity=".45"/>
+              <g stroke="#9ff3ff" stroke-width="2" stroke-opacity=".7">
+                <path d="M104 146 H196"/><path d="M120 138 L180 154"/><path d="M120 154 L180 138"/>
+                <animateTransform attributeName="transform" type="rotate" from="0 150 146" to="360 150 146" dur="1.1s" repeatCount="indefinite"/>
+              </g>
+            </g>
+            <g>
+              <ellipse cx="512" cy="146" rx="66" ry="19" fill="#071b26" stroke="#4de8ff" stroke-width="2"/>
+              <ellipse cx="512" cy="146" rx="52" ry="13" fill="none" stroke="#4de8ff" stroke-opacity=".45"/>
+              <g stroke="#9ff3ff" stroke-width="2" stroke-opacity=".7">
+                <path d="M466 146 H558"/><path d="M482 138 L542 154"/><path d="M482 154 L542 138"/>
+                <animateTransform attributeName="transform" type="rotate" from="360 512 146" to="0 512 146" dur="1.3s" repeatCount="indefinite"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- hull -->
+          <path d="M196 190 L470 190 C548 190 592 218 592 256 C592 296 548 322 470 322
+                   L196 322 C118 322 74 296 74 256 C74 218 118 190 196 190 Z"
+                fill="url(#podHull)" stroke="#4de8ff" stroke-width="2.2"/>
+
+          <!-- waist light strip -->
+          <path d="M96 256 H580" stroke="#4de8ff" stroke-width="3" stroke-opacity=".85"/>
+          <path d="M96 256 H580" stroke="#4de8ff" stroke-width="9" stroke-opacity=".18"/>
+
+          <!-- forward canopy -->
+          <path d="M392 200 L468 200 C528 202 566 224 578 246 L392 246 Z"
+                fill="url(#podGlass)" stroke="#9ff3ff" stroke-opacity=".55"/>
+
+          <!-- iris hatch -->
+          <rect x="188" y="198" width="164" height="116" rx="26"
+                fill="#071b26" stroke="#5cffab" stroke-width="2" stroke-opacity=".8"/>
+          <rect x="202" y="208" width="136" height="46" rx="20" fill="url(#podGlass)" stroke="#9ff3ff" stroke-opacity=".45"/>
+          <g stroke="#5cffab" stroke-width="1.6" stroke-opacity=".65" fill="none">
+            <path d="M270 264 v42"/><path d="M244 270 l52 30"/><path d="M296 270 l-52 30"/>
+          </g>
+
+          <!-- cabin interior seats, seen through the open hatch -->
+          <g fill="#0e2f3d" stroke="#5cffab" stroke-opacity=".5" stroke-width="1.4">
+            <path d="M368 246 h34 v40 h-34 z"/><path d="M368 240 h34 v8 h-34 z"/>
+            <path d="M420 246 h34 v40 h-34 z"/><path d="M420 240 h34 v8 h-34 z"/>
+          </g>
+
+          <!-- cargo well -->
+          <rect x="96" y="256" width="86" height="52" rx="12" fill="#061620" stroke="#ffc96b" stroke-width="1.6" stroke-opacity=".7"/>
+          <g stroke="#ffc96b" stroke-opacity=".4"><path d="M110 272 h58M110 286 h58"/></g>
+
+          <!-- autonomy bay (nose) -->
+          <rect x="498" y="262" width="76" height="42" rx="12" fill="#061620" stroke="#ff7a9c" stroke-width="1.6" stroke-opacity=".7"/>
+          <g fill="#ff7a9c" opacity=".8">
+            <circle cx="518" cy="283" r="5"><animate attributeName="opacity" values=".4;1;.4" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="536" cy="283" r="5"><animate attributeName="opacity" values=".4;1;.4" dur="2s" begin="-.66s" repeatCount="indefinite"/></circle>
+            <circle cx="554" cy="283" r="5"><animate attributeName="opacity" values=".4;1;.4" dur="2s" begin="-1.33s" repeatCount="indefinite"/></circle>
+          </g>
+
+          <!-- inductive charge plate -->
+          <rect x="252" y="318" width="180" height="16" rx="8" fill="#1c1405" stroke="#ffc96b" stroke-width="1.8"/>
+          <g stroke="#ffc96b" stroke-width="2" opacity=".7">
+            <path d="M280 326 h124"><animate attributeName="stroke-opacity" values=".25;1;.25" dur="2.4s" repeatCount="indefinite"/></path>
+          </g>
+
+          <!-- thrust glow -->
+          <ellipse cx="342" cy="352" rx="150" ry="26" fill="url(#podThrust)" opacity=".5"/>
+
+          <!-- ===== interactive hotspots ===== -->
+          <g id="pod-hotspots">
+            <rect class="pod-hot" data-part="hatch"    x="182" y="192" width="176" height="128" rx="28" tabindex="0" role="button" aria-label="Iris hatch"/>
+            <rect class="pod-hot" data-part="canopy"   x="386" y="194" width="200" height="56"  rx="16" tabindex="0" role="button" aria-label="Forward canopy"/>
+            <rect class="pod-hot" data-part="cabin"    x="360" y="234" width="104" height="60"  rx="12" tabindex="0" role="button" aria-label="Cabin and seating"/>
+            <ellipse class="pod-hot" data-part="rotors" cx="150" cy="146" rx="72" ry="26" tabindex="0" role="button" aria-label="Ducted rotors"/>
+            <ellipse class="pod-hot" data-part="rotors" cx="512" cy="146" rx="72" ry="26" tabindex="0" role="button" aria-label="Ducted rotors"/>
+            <rect class="pod-hot" data-part="charge"   x="246" y="312" width="192" height="28" rx="14" tabindex="0" role="button" aria-label="Inductive charge plate"/>
+            <rect class="pod-hot" data-part="autonomy" x="492" y="256" width="88"  height="54" rx="14" tabindex="0" role="button" aria-label="Autonomy bay"/>
+            <rect class="pod-hot" data-part="cargo"    x="90"  y="250" width="98"  height="64" rx="14" tabindex="0" role="button" aria-label="Cargo well"/>
+          </g>
+
+          <text x="340" y="404" fill="#6f8a88" font-family="JetBrains Mono, monospace"
+                font-size="11" letter-spacing="3" text-anchor="middle">CLASS-B POD — 2 TO 6 SEATS</text>
+        </svg>
+
+        <div class="map-legend">
+          <span style="color:#4de8ff"><i></i> Structure</span>
+          <span style="color:#5cffab"><i></i> Entry &amp; cabin</span>
+          <span style="color:#ffc96b"><i></i> Power &amp; freight</span>
+          <span style="color:#ff7a9c"><i></i> Autonomy</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="layer-list" id="pod-list" role="group" aria-label="Pod parts"></div>
+
+        <div class="panel" style="margin-top:1.2rem" aria-live="polite">
+          <div class="panel__head">
+            <h3 class="panel__title" id="pp-name">Select a part</h3>
+            <span class="panel__meta" id="pp-spec">—</span>
+          </div>
+          <p id="pp-desc" style="color:var(--ink-soft); margin:0">
+            A Class-B pod is 5.8 m long, weighs 610 kg empty and carries two to six people.
+            Choose any part of the drawing to read what it does.
+          </p>
+          <div class="chip-row" id="pp-chips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW TO BOARD ================= -->
+<section class="section section--tight" id="boarding">
+  <div class="shell">
+    <div class="split">
+      <div class="split__side reveal">
+        <span class="eyebrow eyebrow--cyan">Boarding</span>
+        <h2>How to enter a pod</h2>
+        <p>
+          Six steps, about forty seconds from arriving on the terrace to lifting off. There are no
+          barriers, no tickets and no staff — the terrace knows you are expected.
+        </p>
+        <div class="chip-row">
+          <span class="chip">Step-free throughout</span>
+          <span class="chip">11 s median boarding</span>
+          <span class="chip">No fare gate</span>
+        </div>
+      </div>
+
+      <div class="steps reveal">
+        <div class="step">
+          <div>
+            <h4>Reach the terrace</h4>
+            <p>Every Bloomgrid tower has one. Take any lift to the terrace level — the deck is level with the pod floor, so there is never a step or a gap to cross.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h4>Confirm at the gate post</h4>
+            <p>Touch the post, scan your booking reference, or simply walk up — if you booked ahead the terrace has already matched you and the post turns green as you approach.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h4>Wait behind the light line</h4>
+            <p>A cyan line marks the safe edge. It pulses toward your bay when your pod is thirty seconds out, so you know where to stand before it arrives.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h4>The iris hatch opens</h4>
+            <p>The pod settles onto the charge plate and the hatch spirals open in 1.4 seconds. It cannot open while the rotors are above idle, and cannot close while anything breaks the sill beam.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h4>Board and sit anywhere</h4>
+            <p>Seats face each other; there is no front. Wheelchair spaces fold out from the rear bench, and the cargo well takes anything up to 40 kg without needing to be lifted.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h4>Confirm and lift</h4>
+            <p>Harnesses check themselves and the cabin light turns from amber to green. Touch <em>go</em>, or say nothing at all — the pod departs on its reserved slot within eight seconds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTERACTIVE MAP ================= -->
+<section class="band bleed" id="map">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow--cyan">Interactive network</span>
+      <h2>The skylane map</h2>
+      <p>Select any station — on the map or from the list — to inspect its lanes, load and links into Bloomgrid. Use <kbd>Tab</kbd> and <kbd>Enter</kbd> to move through stations by keyboard.</p>
+    </div>
+
+    <div class="map-wrap reveal">
+      <div>
+        <div class="map-stage">
+          <svg id="transit-map" viewBox="0 0 800 520" role="application"
+               aria-label="Neon Transit skylane map. Interactive station selector.">
+            <defs>
+              <radialGradient id="mapGlow" cx="50%" cy="45%">
+                <stop offset="0%" stop-color="#0d3a4d" stop-opacity=".55"/>
+                <stop offset="100%" stop-color="#040c12" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0V40" fill="none" stroke="#5cffab" stroke-opacity=".07" stroke-width="1"/>
+              </pattern>
+            </defs>
+
+            <rect width="800" height="520" fill="#040c12"/>
+            <rect width="800" height="520" fill="url(#mapGrid)"/>
+            <rect width="800" height="520" fill="url(#mapGlow)"/>
+
+            <!-- river / delta -->
+            <path d="M-10 470 C160 440 240 500 380 466 C520 432 640 486 810 452 L810 530 L-10 530 Z"
+                  fill="#07202b" stroke="#12506b" stroke-width="1" opacity=".85"/>
+            <text x="24" y="506" fill="#2b6f85" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">TIDAL DELTA</text>
+
+            <!-- lanes (drawn under stations) -->
+            <g id="lanes" fill="none" stroke-linecap="round">
+              <path class="map-route route-flow" data-lane="L1" stroke="#4de8ff"
+                    d="M90 420 L180 300 L300 180 L420 300 L560 190 L740 280"/>
+              <path class="map-route route-flow" data-lane="L2" stroke="#5cffab"
+                    d="M200 470 L180 300 L420 300 L620 400 L740 280"/>
+              <path class="map-route route-flow" data-lane="L3" stroke="#ffc96b"
+                    d="M380 90 L300 180 L420 300 L620 400"/>
+            </g>
+
+            <!-- stations injected by transit.js -->
+            <g id="stations"></g>
+          </svg>
+
+          <div class="map-legend">
+            <span style="color:#4de8ff"><i></i> Lane 01 · Delta Arc</span>
+            <span style="color:#5cffab"><i></i> Lane 02 · Harbour Spine</span>
+            <span style="color:#ffc96b"><i></i> Lane 03 · Farmdeck Loop</span>
+            <span style="color:#6f8a88"><i style="background:#2b6f85"></i> Tidal delta</span>
+          </div>
+        </div>
+
+        <p class="panel__meta" style="margin-top:.9rem">
+          9 stations · 3 active lanes shown of 11 · click a station for detail
+        </p>
+      </div>
+
+      <aside class="map-info panel" aria-live="polite">
+        <div class="panel__head">
+          <h3 class="panel__title map-info__title" id="st-name">Select a station</h3>
+          <span class="panel__meta" id="st-code">—</span>
+        </div>
+
+        <p class="map-info__empty" id="st-empty">
+          Tap any glowing node on the map to pull its live readout. Every station is a terrace deck
+          fused into a Bloomgrid tower, so the transit and building systems share the same power loop.
+        </p>
+
+        <div id="st-detail" hidden>
+          <p id="st-desc" style="color:var(--ink-soft)"></p>
+          <dl>
+            <dt>Zone</dt><dd id="st-zone">—</dd>
+            <dt>Lanes</dt><dd id="st-lanes">—</dd>
+            <dt>Pods / hr</dt><dd id="st-flow">—</dd>
+            <dt>Next pod</dt><dd id="st-next">—</dd>
+            <dt>Tower link</dt><dd id="st-tower">—</dd>
+            <dt>Access</dt><dd id="st-access">—</dd>
+          </dl>
+          <div class="chip-row" id="st-chips"></div>
+        </div>
+
+        <div style="margin-top:1.5rem; padding-top:1.2rem; border-top:1px solid var(--line-soft)">
+          <span class="panel__meta">All stations</span>
+          <div class="chip-row" id="st-quick" role="group" aria-label="Station shortcuts"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLAN OR BOOK ================= -->
+<section class="band bleed" id="planner">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow--cyan">Journeys</span>
+      <h2>Plan or book a journey</h2>
+      <p>
+        Leaving now, the mesh solves a corridor in seconds and a pod meets you at the nearest
+        terrace. Need to be somewhere at a fixed time? Switch to booking and reserve a slot up to
+        fourteen days ahead. The fare is calculated from your destination and party size, and
+        updates as you choose.
+      </p>
+    </div>
+
+    <div class="split">
+      <div class="panel reveal">
+        <form id="journey-form" data-validate data-local novalidate aria-labelledby="jp-title">
+          <h3 class="panel__title" id="jp-title" style="margin-bottom:1.4rem">Where to?</h3>
+
+          <div class="grid grid--2" style="gap:0 1rem">
+            <div class="field">
+              <label for="jp-from">From <span class="req" aria-hidden="true">*</span></label>
+              <select class="select" id="jp-from" name="from" required aria-describedby="jp-from-err"></select>
+              <p class="field__error" id="jp-from-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="jp-to">To <span class="req" aria-hidden="true">*</span></label>
+              <select class="select" id="jp-to" name="to" required aria-describedby="jp-to-err"></select>
+              <p class="field__error" id="jp-to-err" role="alert"></p>
+            </div>
+          </div>
+
+          <fieldset style="border:0;padding:0;margin:0 0 1.05rem">
+            <legend style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.5rem">When</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="mode" value="now" checked><span>Leave now</span></label>
+              <label class="choice"><input type="radio" name="mode" value="book"><span>Book a time</span></label>
+            </div>
+          </fieldset>
+
+          <div id="when-block" hidden>
+            <div class="field">
+              <label for="jp-date">Day</label>
+              <select class="select" id="jp-date" name="date"></select>
+            </div>
+
+            <fieldset style="border:0;padding:0;margin:0 0 1.05rem">
+              <legend style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.5rem">Departure time</legend>
+              <div class="slot-grid" id="slot-grid" role="group" aria-label="Available departure times"></div>
+              <div class="slot-legend">
+                <span>Selected: <b id="slot-chosen" style="color:var(--cyan)">none yet</b></span>
+                <span>Struck-through slots are full or already passed</span>
+              </div>
+              <p class="field__error" id="jp-slot-err" role="alert" style="opacity:1"></p>
+            </fieldset>
+          </div>
+
+          <div class="field">
+            <label for="jp-seats">Passengers</label>
+            <select class="select" id="jp-seats" name="seats">
+              <option value="1">1 passenger</option>
+              <option value="2" selected>2 passengers</option>
+              <option value="3">3 passengers</option>
+              <option value="4">4 passengers</option>
+              <option value="5">5 passengers</option>
+              <option value="6">6 passengers</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="switch" for="jp-cargo">
+              <input type="checkbox" id="jp-cargo" name="cargo">
+              <span class="switch__track" aria-hidden="true"></span>
+              <span>Carrying freight — opens the cargo well, up to 40 kg</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label class="switch" for="jp-scenic">
+              <input type="checkbox" id="jp-scenic" name="scenic">
+              <span class="switch__track" aria-hidden="true"></span>
+              <span>Scenic corridor — adds ~90 s, routes over the farm decks</span>
+            </label>
+          </div>
+
+          <fieldset style="border:0;padding:0;margin:0 0 1.05rem">
+            <legend style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.5rem">Paid extras — optional</legend>
+            <div class="grid" style="gap:.75rem">
+              <label class="switch switch--stacked" for="jp-priority">
+                <input type="checkbox" id="jp-priority" name="priority" data-fare="priority">
+                <span class="switch__track" aria-hidden="true"></span>
+                <span>Priority corridor <b style="color:var(--gold)">₡4.50</b><br>
+                  <small style="color:var(--ink-mute)">Reserved ahead of standing hails — your slot cannot be reassigned</small></span>
+              </label>
+              <label class="switch switch--stacked" for="jp-charter">
+                <input type="checkbox" id="jp-charter" name="charter" data-fare="charter">
+                <span class="switch__track" aria-hidden="true"></span>
+                <span>Private charter <b style="color:var(--gold)">₡9.00</b><br>
+                  <small style="color:var(--ink-mute)">No co-riders; the pod flies you and your party alone</small></span>
+              </label>
+              <label class="switch switch--stacked" for="jp-oversize">
+                <input type="checkbox" id="jp-oversize" name="oversize" data-fare="oversize">
+                <span class="switch__track" aria-hidden="true"></span>
+                <span>Oversize freight <b style="color:var(--gold)">₡6.00</b><br>
+                  <small style="color:var(--ink-mute)">Beyond the 40 kg well — fits an external cargo cradle</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="fare" id="fare-summary" aria-live="polite"></div>
+
+          <button class="btn btn--cyan btn--block" type="submit">
+            <span id="jp-submit-label">Find a corridor</span>
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="reveal">
+        <div id="jp-output" aria-live="polite">
+          <div class="panel">
+            <div class="panel__head">
+              <h3 class="panel__title">Your corridor</h3>
+              <span class="panel__meta">Appears once you search</span>
+            </div>
+            <p style="color:var(--ink-soft); margin:0">
+              Pick two terraces and the mesh will show the lanes, the interchanges and the air time.
+              Switch to <em>Book a time</em> and it will issue a boarding pass instead — with your
+              pod, your terrace bay and a countdown to boarding.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:1.2rem">
+          <div class="panel__head"><h3 class="panel__title">Good to know</h3></div>
+          <ul class="product__list" style="margin:0">
+            <li>Fares are per passenger — a boarding charge plus air time and interchanges</li>
+            <li>Parties of three or more get a group discount, up to 16% off each seat</li>
+            <li>Bloomgrid's grid surplus subsidises every fare; the district caps what it can reach</li>
+            <li>Pods hold two to six; the cargo well takes 40 kg without lifting</li>
+            <li>Step-free at every terrace, with a fold-out wheelchair space</li>
+            <li>Reservations open fourteen days ahead, in fifteen-minute slots</li>
+            <li>Arrive any time within your slot — the pod waits the full fifteen minutes</li>
+            <li>Miss your slot and the fare is refunded in full, automatically</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIVE BOARD ================= -->
+<section class="section section--tight">
+  <div class="shell">
+    <div class="panel reveal">
+      <div class="panel__head">
+        <h2 class="panel__title">Departure board · District 07</h2>
+        <span class="panel__meta"><span class="badge badge--cyan"><i class="dot"></i> Live</span> <span id="nt-clock">—</span></span>
+      </div>
+      <div class="board-scroll">
+        <table class="board">
+          <caption class="sr-only">Live pod departures, refreshing every few seconds</caption>
+          <thead>
+            <tr><th scope="col">Pod</th><th scope="col">Lane</th><th scope="col">Terrace</th><th scope="col">Destination</th><th scope="col">Seats</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody id="nt-board"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow--cyan">Engineering</span>
+      <h2>How a pod finds you</h2>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Neon Transit engineering detail">
+      <button class="tab" role="tab" id="tab-hail" aria-controls="p-hail" aria-selected="true">1 · The hail</button>
+      <button class="tab" role="tab" id="tab-route" aria-controls="p-route" aria-selected="false" tabindex="-1">2 · The corridor</button>
+      <button class="tab" role="tab" id="tab-flight" aria-controls="p-flight" aria-selected="false" tabindex="-1">3 · The flight</button>
+      <button class="tab" role="tab" id="tab-safety" aria-controls="p-safety" aria-selected="false" tabindex="-1">4 · Safety</button>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="p-hail" aria-labelledby="tab-hail">
+      <div class="grid grid--2">
+        <div><h3>Demand, not schedules</h3>
+          <p>A hail from a terrace kiosk, a handset or a SynapseLink intent-ping enters the district demand curve. The mesh already holds a rolling ninety-second forecast of every terrace, so most pods are repositioning toward you <em>before</em> you finish asking.</p></div>
+        <div><h3>Why there's no queue</h3>
+          <p>Idle pods are never parked centrally. They loiter in low lanes distributed by predicted demand, which is why the median wait is seventy-one seconds even at the 08:10 peak.</p></div>
+      </div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="p-route" aria-labelledby="tab-route" hidden>
+      <div class="grid grid--2">
+        <div><h3>Corridor reservation</h3>
+          <p>Instead of reacting to traffic, the mesh reserves a four-dimensional corridor — three of space, one of time. Once granted, no other pod may enter that volume during your slot, so congestion is resolved before departure rather than in the air.</p></div>
+        <div><h3>Eleven lanes, stacked</h3>
+          <p>Lanes are separated vertically by 40 m. Crossings never happen at the same altitude, which removes the entire class of intersection conflicts that defined ground traffic.</p></div>
+      </div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="p-flight" aria-labelledby="tab-flight" hidden>
+      <div class="grid grid--2">
+        <div><h3>Ducted, quiet, slow-ish</h3>
+          <p>Pods cruise at 96 km/h — deliberately unhurried. Ducted rotors and an active noise skin keep them at 41 dB at street level, quieter than the moss-damped façades they fly between.</p></div>
+        <div><h3>Powered by the buildings</h3>
+          <p>Terraces are inductive charge decks fused into Bloomgrid towers. A pod tops up during the eleven seconds it takes you to board, drawing from façade harvest rather than the grid.</p></div>
+      </div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="p-safety" aria-labelledby="tab-safety" hidden>
+      <div class="grid grid--2">
+        <div><h3>Three independent minds</h3>
+          <p>Every pod runs three dissimilar autonomy stacks voting in real time. Disagreement triggers an immediate controlled descent to the nearest terrace — a manoeuvre that has been used 214 times and has never resulted in an injury.</p></div>
+        <div><h3>Zero ground conflicts</h3>
+          <p>Full grade separation means pods and pedestrians never share a plane. There has not been a single ground-conflict incident since the network opened.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="band band--gold bleed">
+  <div class="shell" style="text-align:center">
+    <div class="statement reveal">
+      <span class="eyebrow eyebrow--gold" style="justify-content:center">Next</span>
+      <p class="statement__lead">The network is only half the story.</p>
+      <p class="statement__body">Neon Transit draws its power, its terraces and its structure from the living towers underneath it. See what it's built into.</p>
+      <div style="display:flex; gap:2rem; justify-content:center; flex-wrap:wrap; margin-top:2rem">
+        <a class="link-arrow" href="bloomgrid.html">
+          <span class="link-arrow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+          <span class="link-arrow__text">Discover Bloomgrid</span>
+        </a>
+        <a class="link-arrow link-arrow--gold" href="index.html#contact">
+          <span class="link-arrow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+          <span class="link-arrow__text">Contact the district</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:1rem">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="10" fill="none" stroke="#5cffab" stroke-width="1.6" opacity=".85"/>
+            <circle cx="16" cy="16" r="5"  fill="none" stroke="#4de8ff" stroke-width="1.4" opacity=".9"/>
+            <circle cx="16" cy="6"  r="2.6" fill="#ffc96b"/>
+          </svg>
+          Continuum
+        </a>
+        <p class="footer__note">A living city, an autonomous network and a neural thread — operating as one organism.</p>
+      </div>
+      <div><h4>Systems</h4><ul>
+        <li><a href="bloomgrid.html">Bloomgrid</a></li>
+        <li><a href="neon-transit.html">Neon Transit</a></li>
+        <li><a href="synapselink.html">SynapseLink</a></li>
+      </ul></div>
+      <div><h4>This page</h4><ul>
+        <li><a href="#pod">Inside a pod</a></li>
+        <li><a href="#boarding">How to board</a></li>
+        <li><a href="#map">Skylane map</a></li>
+        <li><a href="#planner">Plan or book</a></li>
+      </ul></div>
+      <div><h4>District</h4><ul>
+        <li><a href="index.html#contact">Contact relay</a></li>
+        <li><a href="about.html#pulse">Live pulse</a></li>
+        <li><a href="explore.html">Explore services</a></li>
+      </ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year></span> Continuum Initiative · District 07</span>
+      <span>Speculative fiction. Everything here is imagined.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="art.js"></script>
+<script src="transit.js"></script>
+</body>
+</html>

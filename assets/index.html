@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuum — A Living City, In Motion, In Mind</title>
+<meta name="description" content="Continuum unites Bloomgrid, Neon Transit and SynapseLink into a single ecosystem: a bio-engineered city that breathes, an autonomous flying-pod network that moves it, and a neural interface that keeps its people whole.">
+<meta name="theme-color" content="#03070b">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='none' stroke='%235cffab' stroke-width='2.5'/><circle cx='16' cy='7' r='3' fill='%23ffc96b'/></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="ambient" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#home" aria-label="Continuum — home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="10" fill="none" stroke="#5cffab" stroke-width="1.6" opacity=".85"/>
+        <circle cx="16" cy="16" r="5"  fill="none" stroke="#4de8ff" stroke-width="1.4" opacity=".9"/>
+        <circle cx="16" cy="6"  r="2.6" fill="#ffc96b"/>
+        <circle cx="16" cy="16" r="2"  fill="#5cffab"/>
+      </svg>
+      Continuum
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="nav__links" id="nav-menu">
+        <li><a class="nav__link" href="#home">Home</a></li>
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="explore.html">Explore</a></li>
+        <li><a class="nav__link" href="#neon-transit">Neon Transit</a></li>
+        <li><a class="nav__link" href="#synapselink">SynapseLink</a></li>
+        <li><a class="nav__link" href="#bloomgrid">Bloomgrid</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+
+<main id="main">
+
+<!-- ================= STAGE / HERO ================= -->
+<section class="stage" id="home">
+  <div class="stage__media" aria-hidden="true"><canvas id="hero-canvas"></canvas></div>
+  <div class="stage__scrim" aria-hidden="true"></div>
+
+  <div class="shell stage__inner">
+    <span class="eyebrow">Initiative 04 — Ecosystem online</span>
+    <h1 class="stage__title">A city that breathes, moves and remembers.</h1>
+    <p class="stage__sub">
+      Continuum is one ecosystem where three systems finally speak the same language —
+      a living district, an autonomous network above it, and a neural thread running through
+      the people inside. This is your way in.
+    </p>
+
+    <div class="stage__actions">
+      <a class="link-arrow" href="about.html">
+        <span class="link-arrow__icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </span>
+        <span class="link-arrow__text">What Continuum is</span>
+      </a>
+      <a class="link-arrow link-arrow--gold" href="explore.html">
+        <span class="link-arrow__icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </span>
+        <span class="link-arrow__text">Explore</span>
+      </a>
+    </div>
+
+    <div class="hero__stats" style="margin-top:clamp(2.4rem,5vw,3.6rem); max-width:660px">
+      <div class="stat">
+        <span class="stat__num" data-count-to="11.4" data-decimals="1" data-suffix="M">0</span>
+        <span class="stat__label">Residents linked</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" data-count-to="94" data-suffix="%">0</span>
+        <span class="stat__label">Carbon reclaimed</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" data-count-to="3.8" data-decimals="1" data-suffix=" min">0</span>
+        <span class="stat__label">Median commute</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#statement" aria-label="Scroll to the overview">
+    <span>Scroll</span>
+    <span class="scroll-cue__rail" aria-hidden="true"></span>
+  </a>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track" id="ticker-track"></div>
+</div>
+
+<!-- ================= STATEMENT ================= -->
+<section class="section" id="statement">
+  <div class="shell statement reveal">
+    <span class="statement__rule" aria-hidden="true"></span>
+    <span class="eyebrow eyebrow--gold" style="justify-content:center">What Continuum is</span>
+    <p class="statement__lead">Three systems. One nervous system.</p>
+    <p class="statement__body">
+      For a century, cities were built as stacks of unrelated infrastructure — power here, transport
+      there, healthcare somewhere else entirely. Continuum treats the district as a single organism:
+      its buildings photosynthesise, its transit thinks, and its people carry a thread back to both.
+      Explore each system below, read how it works, and watch the live pulse of a city that is no
+      longer separate from the people who live in it.
+    </p>
+  </div>
+</section>
+
+<!-- ================= HOW IT HELPS (RAIL) ================= -->
+<section class="section section--tight">
+  <div class="shell">
+    <div class="rail-head reveal">
+      <div>
+        <span class="eyebrow">Why it matters</span>
+        <h2 style="margin:0">What it actually changes</h2>
+      </div>
+      <div class="rail-nav">
+        <button class="rail-btn" type="button" data-rail-prev="helps-rail" aria-label="Scroll left" disabled>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 8H2M7 3L2 8l5 5"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail-next="helps-rail" aria-label="Scroll right">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="rail reveal" id="helps-rail" tabindex="0" role="region" aria-label="How Continuum helps — scrollable list">
+      <article class="teaser">
+        <div class="teaser__media" aria-hidden="true">
+          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#061119"/>
+            <g stroke="#5cffab" stroke-width="1.2" fill="none" opacity=".55">
+              <circle cx="160" cy="100" r="60"/><circle cx="160" cy="100" r="42"/><circle cx="160" cy="100" r="24"/></g>
+            <path d="M160 100 L160 52" stroke="#ffc96b" stroke-width="2.4" stroke-linecap="round">
+              <animateTransform attributeName="transform" type="rotate" from="0 160 100" to="360 160 100" dur="9s" repeatCount="indefinite"/></path>
+            <circle cx="160" cy="100" r="5" fill="#ffc96b"/>
+          </svg>
+        </div>
+        <div class="teaser__body">
+          <span class="teaser__kicker">Time</span>
+          <h3 class="teaser__title">310 hours returned</h3>
+          <p class="teaser__text">A 3.8-minute median commute gives the average resident back over 300 hours a year previously spent stationary in traffic.</p>
+        </div>
+      </article>
+
+      <article class="teaser" style="--accent:var(--cyan)">
+        <div class="teaser__media" aria-hidden="true">
+          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#061119"/>
+            <path d="M10 140 L60 140 L78 96 L98 168 L120 118 L140 140 L310 140" fill="none" stroke="#4de8ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="98" cy="168" r="4" fill="#ffc96b"/>
+            <g stroke="#4de8ff" stroke-width=".6" opacity=".2"><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="100" x2="320" y2="100"/><line x1="0" y1="140" x2="320" y2="140"/></g>
+          </svg>
+        </div>
+        <div class="teaser__body">
+          <span class="teaser__kicker">Health</span>
+          <h3 class="teaser__title">Care that arrives early</h3>
+          <p class="teaser__text">Passive neural monitoring flags cardiac and neurological drift a median of 14 months before a resident notices a symptom.</p>
+        </div>
+      </article>
+
+      <article class="teaser" style="--accent:var(--gold)">
+        <div class="teaser__media" aria-hidden="true">
+          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#061119"/>
+            <g fill="none" stroke="#5cffab" stroke-width="1.6">
+              <path d="M160 180 V80"/><path d="M160 120 C120 118 104 92 106 62 C142 62 160 88 160 120Z" fill="#1c7a52" fill-opacity=".5"/>
+              <path d="M160 108 C200 106 216 80 214 50 C178 50 160 76 160 108Z" fill="#2fd88a" fill-opacity=".45"/></g>
+            <circle cx="248" cy="52" r="18" fill="#ffc96b" opacity=".25"/><circle cx="248" cy="52" r="9" fill="#ffc96b" opacity=".55"/>
+          </svg>
+        </div>
+        <div class="teaser__body">
+          <span class="teaser__kicker">Climate</span>
+          <h3 class="teaser__title">A net carbon sink</h3>
+          <p class="teaser__text">Living façades and farm decks make the district carbon-negative, returning clean air and produce to the region around it.</p>
+        </div>
+      </article>
+
+      <article class="teaser">
+        <div class="teaser__media" aria-hidden="true">
+          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#061119"/>
+            <rect x="122" y="82" width="76" height="62" rx="8" fill="none" stroke="#5cffab" stroke-width="2"/>
+            <path d="M140 82 V64 a20 20 0 0 1 40 0 V82" fill="none" stroke="#5cffab" stroke-width="2"/>
+            <circle cx="160" cy="112" r="7" fill="#ffc96b"/>
+            <g stroke="#4de8ff" stroke-width=".8" opacity=".35"><circle cx="160" cy="112" r="46"/><circle cx="160" cy="112" r="66"/></g>
+          </svg>
+        </div>
+        <div class="teaser__body">
+          <span class="teaser__kicker">Consent</span>
+          <h3 class="teaser__title">Data you can revoke</h3>
+          <p class="teaser__text">Every SynapseLink capability is opt-in and individually revocable, audited by an independent neuroethics board.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SYSTEM MODULES ================= -->
+<section class="section">
+  <div class="shell">
+
+    <!-- ---- NEON TRANSIT ---- -->
+    <article class="module reveal" id="neon-transit" style="--accent:var(--cyan)">
+      <div class="module__copy">
+        <p class="module__index"><b>System 02</b> · In service</p>
+        <h2 class="module__title">Neon Transit</h2>
+        <p class="module__text">
+          Eleven skylanes, 2,400 autonomous pods and a shuttle spine that crosses the city in six
+          minutes. No timetable, no platform, no driver — you name a destination and the fleet
+          reshapes itself around the request.
+        </p>
+        <ul class="module__facts">
+          <li><b>71 s</b><span>Median wait</span></li>
+          <li><b>2,400</b><span>Active pods</span></li>
+          <li><b>Zero</b><span>Ground conflicts</span></li>
+        </ul>
+        <a class="link-arrow link-arrow--cyan" href="neon-transit.html">
+          <span class="link-arrow__icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+          </span>
+          <span class="link-arrow__text">Discover Neon Transit</span>
+        </a>
+      </div>
+
+      <div class="module__media" data-art="flyingcars">
+        <span class="module__tag badge badge--cyan"><i class="dot"></i> Live network</span>
+      </div>
+    </article>
+
+    <!-- ---- SYNAPSELINK ---- -->
+    <article class="module module--flip reveal" id="synapselink" style="--accent:var(--gold)">
+      <div class="module__copy">
+        <p class="module__index"><b>System 03</b> · Consent-gated</p>
+        <h2 class="module__title">SynapseLink</h2>
+        <p class="module__text">
+          A neural lace thinner than a hair, woven along the cortex in a forty-minute outpatient
+          session. It doesn't replace your mind — it gives it a backup, a library, and a physician
+          that never sleeps. Memory backup, skill downloads, mood tuning, continuous health watch.
+        </p>
+        <ul class="module__facts">
+          <li><b>14 mo</b><span>Early warning</span></li>
+          <li><b>4.2 h</b><span>Skill install</span></li>
+          <li><b>Nightly</b><span>Memory backup</span></li>
+        </ul>
+        <a class="link-arrow link-arrow--gold" href="synapselink.html">
+          <span class="link-arrow__icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+          </span>
+          <span class="link-arrow__text">Discover SynapseLink</span>
+        </a>
+      </div>
+
+      <div class="module__media">
+        <span class="module__tag badge badge--gold"><i class="dot"></i> Neural mesh</span>
+        <svg viewBox="0 0 400 320" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="slCore">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#ffc96b"/>
+              <stop offset="100%" stop-color="#7a4a08" stop-opacity=".2"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="320" fill="#050f14"/>
+          <g stroke="#5cffab" stroke-width=".9" fill="none" opacity=".55">
+            <path d="M200 160 C150 120 120 90 74 68"/><path d="M200 160 C160 200 130 236 86 258"/>
+            <path d="M200 160 C252 128 288 100 330 82"/><path d="M200 160 C250 196 292 226 336 244"/>
+            <path d="M200 160 C196 108 200 74 204 40"/><path d="M200 160 C204 214 202 254 198 288"/>
+            <path d="M200 160 C142 158 104 162 58 160"/><path d="M200 160 C258 158 300 162 346 160"/>
+          </g>
+          <g fill="#5cffab">
+            <circle cx="74" cy="68" r="4.5"><animate attributeName="r" values="4.5;6.5;4.5" dur="3.4s" repeatCount="indefinite"/></circle>
+            <circle cx="330" cy="82" r="4"><animate attributeName="r" values="4;6;4" dur="4.2s" begin="-1s" repeatCount="indefinite"/></circle>
+            <circle cx="86" cy="258" r="4"><animate attributeName="r" values="4;6;4" dur="3.8s" begin="-2s" repeatCount="indefinite"/></circle>
+            <circle cx="336" cy="244" r="4.5"><animate attributeName="r" values="4.5;6.5;4.5" dur="4.6s" begin="-3s" repeatCount="indefinite"/></circle>
+            <circle cx="204" cy="40" r="3.6" fill="#4de8ff"/><circle cx="198" cy="288" r="3.6" fill="#4de8ff"/>
+            <circle cx="58" cy="160" r="3.2" fill="#4de8ff"/><circle cx="346" cy="160" r="3.2" fill="#4de8ff"/>
+          </g>
+          <g fill="#ffc96b">
+            <circle r="2.6"><animateMotion dur="2.6s" repeatCount="indefinite" path="M200 160 C150 120 120 90 74 68"/></circle>
+            <circle r="2.6"><animateMotion dur="3.1s" begin="-1s" repeatCount="indefinite" path="M200 160 C252 128 288 100 330 82"/></circle>
+            <circle r="2.6"><animateMotion dur="3.6s" begin="-2s" repeatCount="indefinite" path="M200 160 C204 214 202 254 198 288"/></circle>
+          </g>
+          <circle cx="200" cy="160" r="26" fill="url(#slCore)"/>
+          <circle cx="200" cy="160" r="38" fill="none" stroke="#ffc96b" stroke-opacity=".45" stroke-dasharray="3 6">
+            <animateTransform attributeName="transform" type="rotate" from="0 200 160" to="360 200 160" dur="18s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+    </article>
+
+    <!-- ---- BLOOMGRID ---- -->
+    <article class="module reveal" id="bloomgrid">
+      <div class="module__copy">
+        <p class="module__index"><b>System 01</b> · Growing</p>
+        <h2 class="module__title">Bloomgrid</h2>
+        <p class="module__text">
+          Not a city that was built, but one that was <em>grown</em>. Every tower is a living column:
+          engineered moss on the north faces, solar-reactive glass on the south, and farm decks
+          threaded through the middle where offices used to be.
+        </p>
+        <ul class="module__facts">
+          <li><b>41 kt</b><span>CO₂ filtered / yr</span></li>
+          <li><b>78%</b><span>Produce grown on site</span></li>
+          <li><b>42</b><span>Living towers</span></li>
+        </ul>
+        <a class="link-arrow" href="bloomgrid.html">
+          <span class="link-arrow__icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+          </span>
+          <span class="link-arrow__text">Discover Bloomgrid</span>
+        </a>
+      </div>
+
+      <div class="module__media">
+        <span class="module__tag badge"><i class="dot"></i> District 07</span>
+        <svg viewBox="0 0 400 320" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bgGlass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5cffab" stop-opacity=".55"/>
+              <stop offset="55%" stop-color="#4de8ff" stop-opacity=".25"/>
+              <stop offset="100%" stop-color="#ffc96b" stop-opacity=".3"/>
+            </linearGradient>
+            <linearGradient id="bgMoss" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1c7a52"/><stop offset="100%" stop-color="#0a3d29"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="320" fill="#04110c"/>
+          <circle cx="318" cy="66" r="30" fill="#ffc96b" opacity=".16"/>
+          <circle cx="318" cy="66" r="15" fill="#ffc96b" opacity=".4"/>
+          <g>
+            <rect x="46" y="104" width="56" height="216" fill="url(#bgGlass)" stroke="#5cffab" stroke-opacity=".4"/>
+            <rect x="46" y="104" width="17" height="216" fill="url(#bgMoss)" opacity=".85"/>
+            <rect x="128" y="60" width="66" height="260" fill="url(#bgGlass)" stroke="#5cffab" stroke-opacity=".4"/>
+            <rect x="128" y="60" width="20" height="260" fill="url(#bgMoss)" opacity=".85"/>
+            <rect x="222" y="132" width="52" height="188" fill="url(#bgGlass)" stroke="#5cffab" stroke-opacity=".4"/>
+            <rect x="222" y="132" width="16" height="188" fill="url(#bgMoss)" opacity=".85"/>
+            <rect x="298" y="96" width="58" height="224" fill="url(#bgGlass)" stroke="#5cffab" stroke-opacity=".4"/>
+            <rect x="298" y="96" width="18" height="224" fill="url(#bgMoss)" opacity=".85"/>
+          </g>
+          <g stroke="#5cffab" stroke-width="2" opacity=".75">
+            <line x1="46" y1="150" x2="102" y2="150"/><line x1="46" y1="204" x2="102" y2="204"/><line x1="46" y1="258" x2="102" y2="258"/>
+            <line x1="128" y1="112" x2="194" y2="112"/><line x1="128" y1="172" x2="194" y2="172"/><line x1="128" y1="232" x2="194" y2="232"/>
+            <line x1="222" y1="180" x2="274" y2="180"/><line x1="222" y1="240" x2="274" y2="240"/>
+            <line x1="298" y1="146" x2="356" y2="146"/><line x1="298" y1="212" x2="356" y2="212"/><line x1="298" y1="268" x2="356" y2="268"/>
+          </g>
+          <g stroke="#2fd88a" stroke-width="1.2" fill="none" opacity=".7">
+            <path d="M102 150 q6 22 -2 40 q-8 18 2 34"/><path d="M194 112 q8 26 0 46 q-8 20 2 36"/>
+            <path d="M274 180 q7 20 -1 38"/><path d="M356 146 q6 24 -2 44 q-6 16 1 30"/>
+          </g>
+          <g fill="#ffc96b" opacity=".8">
+            <circle cx="110" cy="90" r="1.8"><animate attributeName="cy" values="300;40" dur="12s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="12s" repeatCount="indefinite"/></circle>
+            <circle cx="212" cy="200" r="1.6"><animate attributeName="cy" values="310;60" dur="15s" begin="-4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="15s" begin="-4s" repeatCount="indefinite"/></circle>
+            <circle cx="288" cy="140" r="2"><animate attributeName="cy" values="300;50" dur="17s" begin="-9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="17s" begin="-9s" repeatCount="indefinite"/></circle>
+          </g>
+        </svg>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+<section class="section" id="contact">
+  <div class="shell">
+    <div class="split">
+      <div class="split__side reveal">
+        <span class="eyebrow eyebrow--gold">Contact</span>
+        <h2>Open a channel</h2>
+        <p>
+          Residency applications, press enquiries, partner integrations and SynapseLink consultations
+          all route through the same relay. Tell us which system you're here for and a liaison will
+          pick it up.
+        </p>
+
+        <div class="acc" style="margin-top:2rem">
+          <div class="acc__item">
+            <h3 style="margin:0"><button class="acc__btn" type="button" aria-expanded="false">
+              Where is Continuum? <span class="acc__icon" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="acc__panel"><div><p>District 07 sits on the reclaimed delta east of the old harbour. Bloomgrid's first eleven towers went up along the tidal edge; the district has since grown to forty-two.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <h3 style="margin:0"><button class="acc__btn" type="button" aria-expanded="false">
+              Is SynapseLink mandatory for residents? <span class="acc__icon" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="acc__panel"><div><p>No — and it never will be. Transit, housing and civic services are fully accessible without a lace. Every SynapseLink capability is opt-in, individually revocable, and audited by an independent neuroethics board.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <h3 style="margin:0"><button class="acc__btn" type="button" aria-expanded="false">
+              What does a Neon Transit journey cost? <span class="acc__icon" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="acc__panel"><div><p>A fare per passenger, worked out from the distance you travel and the interchanges you make, with a discount for parties of three or more. It stays low because the surplus Bloomgrid's façades return to the grid subsidises every journey — the city pays most of the cost of its own movement.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <h3 style="margin:0"><button class="acc__btn" type="button" aria-expanded="false">
+              Can I visit before applying? <span class="acc__icon" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="acc__panel"><div><p>Yes. Open-district weekends run on the first weekend of every month, including a farm-deck walk and a supervised skylane flight. Select “Visit / tour” in the form.</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <form id="contact-form" data-validate novalidate
+              data-toast="Channel opened — expect a reply from District 07."
+              aria-labelledby="contact-form-title">
+          <h3 id="contact-form-title" class="panel__title" style="margin-bottom:1.4rem">Transmission form</h3>
+
+          <div class="field">
+            <label for="cf-name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="cf-name" name="name" type="text" autocomplete="name" required
+                   minlength="2" placeholder="Ada Okonjo" aria-describedby="cf-name-err">
+            <p class="field__error" id="cf-name-err" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="cf-email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="cf-email" name="email" type="email" autocomplete="email" required
+                   data-rule="email" placeholder="you@continuum.city" aria-describedby="cf-email-err">
+            <p class="field__error" id="cf-email-err" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="cf-topic">Which system? <span class="req" aria-hidden="true">*</span></label>
+            <select class="select" id="cf-topic" name="topic" required aria-describedby="cf-topic-err">
+              <option value="">Select a system…</option>
+              <option>Bloomgrid — residency &amp; tenancy</option>
+              <option>Neon Transit — network &amp; partnerships</option>
+              <option>SynapseLink — consultation</option>
+              <option>Visit / tour</option>
+              <option>Press &amp; media</option>
+            </select>
+            <p class="field__error" id="cf-topic-err" role="alert"></p>
+          </div>
+
+          <fieldset style="border:0;padding:0;margin:0 0 1.05rem">
+            <legend style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.5rem">Preferred reply</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="reply" value="Relay message" checked><span>Relay message</span></label>
+              <label class="choice"><input type="radio" name="reply" value="Voice call"><span>Voice call</span></label>
+              <label class="choice"><input type="radio" name="reply" value="In-district"><span>In-district</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="cf-msg">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea class="textarea" id="cf-msg" name="message" required minlength="12"
+                      placeholder="Tell us what you're looking for…" aria-describedby="cf-msg-err"></textarea>
+            <p class="field__error" id="cf-msg-err" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="switch" for="cf-consent">
+              <input type="checkbox" id="cf-consent" name="consent" required
+                     data-required-msg="We need your consent before opening a channel.">
+              <span class="switch__track" aria-hidden="true"></span>
+              <span>I consent to Continuum storing this message under the District Data Charter.</span>
+            </label>
+            <p class="field__error" id="cf-consent-err" role="alert"></p>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">
+            Transmit <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="#home" style="margin-bottom:1rem">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="10" fill="none" stroke="#5cffab" stroke-width="1.6" opacity=".85"/>
+            <circle cx="16" cy="16" r="5"  fill="none" stroke="#4de8ff" stroke-width="1.4" opacity=".9"/>
+            <circle cx="16" cy="6"  r="2.6" fill="#ffc96b"/>
+          </svg>
+          Continuum
+        </a>
+        <p class="footer__note">A living city, an autonomous network and a neural thread — operating as one organism since the first tower took root.</p>
+      </div>
+      <div>
+        <h4>Systems</h4>
+        <ul>
+          <li><a href="bloomgrid.html">Bloomgrid</a></li>
+          <li><a href="neon-transit.html">Neon Transit</a></li>
+          <li><a href="synapselink.html">SynapseLink</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">What Continuum is</a></li>
+          <li><a href="explore.html">Explore services</a></li>
+          <li><a href="about.html#pulse">Live pulse</a></li>
+          <li><a href="neon-transit.html#map">Transit map</a></li>
+          <li><a href="synapselink.html#dashboard">Neural dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>District</h4>
+        <ul>
+          <li><a href="#contact">Contact relay</a></li>
+          <li><a href="#contact">Residency</a></li>
+          <li><a href="#contact">Press</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year></span> Continuum Initiative · District 07</span>
+      <span>Speculative fiction. Everything here is imagined.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="art.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

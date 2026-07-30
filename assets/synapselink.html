@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SynapseLink — Continuum</title>
+<meta name="description" content="SynapseLink: a consent-gated neural lace with memory backup, skill downloads, mood tuning and continuous health monitoring. Explore the live neural dashboard.">
+<meta name="theme-color" content="#03070b">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='none' stroke='%23ffc96b' stroke-width='2.5'/><circle cx='16' cy='7' r='3' fill='%235cffab'/></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="nav is-stuck">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Continuum — home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="10" fill="none" stroke="#5cffab" stroke-width="1.6" opacity=".85"/>
+        <circle cx="16" cy="16" r="5"  fill="none" stroke="#4de8ff" stroke-width="1.4" opacity=".9"/>
+        <circle cx="16" cy="6"  r="2.6" fill="#ffc96b"/>
+        <circle cx="16" cy="16" r="2"  fill="#5cffab"/>
+      </svg>
+      Continuum
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links" id="nav-menu">
+        <li><a class="nav__link" href="index.html">Home</a></li>
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="explore.html">Explore</a></li>
+        <li><a class="nav__link" href="neon-transit.html">Neon Transit</a></li>
+        <li><a class="nav__link" href="synapselink.html" aria-current="page">SynapseLink</a></li>
+        <li><a class="nav__link" href="bloomgrid.html">Bloomgrid</a></li>
+        <li><a class="nav__link" href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+
+<main id="main">
+
+<!-- ================= PAGE HERO ================= -->
+<section class="page-hero">
+  <div class="shell">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Continuum</a> <span aria-hidden="true">/</span> <span>SynapseLink</span>
+    </nav>
+
+    <div class="page-hero__grid">
+      <div>
+        <span class="badge badge--gold"><i class="dot"></i> System 03 · Consent-gated</span>
+        <h1 style="margin-top:1.2rem">SynapseLink</h1>
+        <p style="font-size:1.14rem; color:var(--ink-soft); max-width:56ch">
+          A neural lace thinner than a hair, woven along the cortex in a forty-minute outpatient
+          session. It does not replace your mind. It gives it a backup, a library, a gentle hand on
+          the dial, and a physician that never sleeps.
+        </p>
+        <div class="stage__actions" style="margin-top:2rem">
+          <a class="link-arrow link-arrow--gold" href="#dashboard">
+            <span class="link-arrow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v12M3 9l5 5 5-5"/></svg></span>
+            <span class="link-arrow__text">Open the live dashboard</span>
+          </a>
+          <a class="link-arrow" href="#ethics">
+            <span class="link-arrow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+            <span class="link-arrow__text">Read the consent charter</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h2 class="panel__title">Lace status</h2>
+          <span class="badge badge--gold"><i class="dot"></i> Linked</span>
+        </div>
+        <div class="grid" style="gap:1.2rem">
+          <div class="metric">
+            <span class="metric__label">Link integrity</span>
+            <span class="metric__value is-gold" id="sl-integrity">—</span>
+            <div class="bar"><div class="bar__fill is-gold" id="sl-integrity-bar"></div></div>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Last memory snapshot</span>
+            <span class="metric__value is-bio" id="sl-snapshot" style="font-size:1.35rem">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Active capabilities</span>
+            <span class="metric__value is-cyan" id="sl-caps">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE FOUR SERVICES ================= -->
+<section class="section" id="services">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow--gold">The stack</span>
+      <h2>Four services, one port</h2>
+      <p>
+        Everything SynapseLink does runs through a single neural port set behind the ear. Open any
+        service below to see the hardware, how it reaches your nervous system, and what it will and
+        will not do. Status here mirrors your consent controls — revoke one and it goes dark.
+      </p>
+    </div>
+
+    <div class="stack" id="implant-stack">
+
+      <!-- ---------- 01 · BD RECORDER ---------- -->
+      <article class="implant reveal" data-implant="memory" style="--accent:var(--bio)">
+        <button class="implant__head" type="button" aria-expanded="false" aria-controls="imp-memory">
+          <span class="implant__no">01</span>
+          <span class="implant__art" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <rect width="64" height="64" fill="#04120c"/>
+              <rect x="16" y="12" width="32" height="40" rx="4" fill="#0d3d2b" stroke="#5cffab" stroke-width="1.6"/>
+              <rect x="22" y="18" width="20" height="14" rx="2" fill="#5cffab" opacity=".25"/>
+              <g stroke="#5cffab" stroke-width="1.4">
+                <path d="M22 38h20M22 43h14"/>
+                <path d="M16 22h-6M16 30h-6M48 22h6M48 30h6"/>
+              </g>
+              <circle cx="32" cy="25" r="3" fill="#5cffab">
+                <animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
+          </span>
+          <span>
+            <span class="implant__kicker">BD-Series Recorder · Braindance</span>
+            <span class="implant__title">Memory backup</span>
+            <span class="implant__line">
+              Records the full sensory field — sight, sound, touch and raw affect — straight to a
+              physical chip that anyone can replay.
+            </span>
+          </span>
+          <span class="pill pill--bio implant__state" data-state>Active</span>
+          <span class="implant__chev" aria-hidden="true">+</span>
+        </button>
+
+        <div class="implant__panel" id="imp-memory">
+          <div><div class="implant__body">
+            <div>
+              <p>
+                For daily recording, a BD unit clips to the neural port and taps the sensory bus
+                before it reaches conscious processing. It captures what the eyes see and the ears
+                hear, but also the physical sensations — pressure, temperature, balance, pain — and
+                the raw emotional state underneath them, before the wearer has interpreted any of it.
+              </p>
+              <p>
+                The take is written to a physical chip rather than the network. Slot that chip into
+                another person's port and they do not watch the memory; they <em>are</em> in it,
+                feeling exactly what the recorder felt. It is the only technology Continuum ships
+                that lets one person experience another's interior life first-hand — which is why
+                every BD carries the recorder's consent signature and cannot be replayed without it.
+              </p>
+              <p>
+                The same pipeline runs your nightly backup. The chip is encrypted on the lace before
+                it leaves your skull; District 07 holds ciphertext and no key.
+              </p>
+              <dl class="spec">
+                <dt>Format</dt><dd>Physical BD chip · 1.7 PB per 24 h</dd>
+                <dt>Channels</dt><dd>Visual, audio, haptic, vestibular, affective</dd>
+                <dt>Playback</dt><dd>Any port, with the recorder's signature</dd>
+                <dt>Editing</dt><dd>Not implemented — restore is whole or not at all</dd>
+              </dl>
+            </div>
+
+            <div class="implant__aside">
+              <span class="panel__meta">Live capture · sensory bus</span>
+              <div class="chan" style="margin-top:.9rem" id="bd-channels">
+                <div class="chan__row"><span>Visual</span><div class="bar"><div class="bar__fill" data-chan></div></div><b>—</b></div>
+                <div class="chan__row"><span>Audio</span><div class="bar"><div class="bar__fill" data-chan></div></div><b>—</b></div>
+                <div class="chan__row"><span>Haptic</span><div class="bar"><div class="bar__fill is-cyan" data-chan></div></div><b>—</b></div>
+                <div class="chan__row"><span>Vestibular</span><div class="bar"><div class="bar__fill is-cyan" data-chan></div></div><b>—</b></div>
+                <div class="chan__row"><span>Affect</span><div class="bar"><div class="bar__fill is-gold" data-chan></div></div><b>—</b></div>
+              </div>
+              <a class="link-arrow" href="#memory-panel" style="margin-top:1.1rem;font-size:.86rem">
+                <span class="link-arrow__icon" aria-hidden="true" style="width:32px;height:32px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+                <span class="link-arrow__text">Run a snapshot</span>
+              </a>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- ---------- 02 · SKILLCHIP ---------- -->
+      <article class="implant reveal" data-implant="skill" style="--accent:var(--cyan); --d:90ms">
+        <button class="implant__head" type="button" aria-expanded="false" aria-controls="imp-skill">
+          <span class="implant__no">02</span>
+          <span class="implant__art" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <rect width="64" height="64" fill="#04121a"/>
+              <rect x="18" y="20" width="28" height="24" rx="3" fill="#0b2c3d" stroke="#4de8ff" stroke-width="1.6"/>
+              <rect x="24" y="26" width="16" height="12" rx="2" fill="#4de8ff" opacity=".3"/>
+              <g stroke="#4de8ff" stroke-width="1.5">
+                <path d="M18 26h-8M18 32h-8M18 38h-8M46 26h8M46 32h8M46 38h8"/>
+              </g>
+              <g fill="#4de8ff">
+                <circle cx="32" cy="32" r="2.4"><animate attributeName="r" values="2.4;4;2.4" dur="2.2s" repeatCount="indefinite"/></circle>
+              </g>
+            </svg>
+          </span>
+          <span>
+            <span class="implant__kicker">SKL-Series Chip · Motor cortex bridge</span>
+            <span class="implant__title">Skill downloads</span>
+            <span class="implant__line">
+              A high-density chip in the port behind your ear, writing muscle memory you never had
+              to practise for.
+            </span>
+          </span>
+          <span class="pill pill--cyan implant__state" data-state>Active</span>
+          <span class="implant__chev" aria-hidden="true">+</span>
+        </button>
+
+        <div class="implant__panel" id="imp-skill">
+          <div><div class="implant__body">
+            <div>
+              <p>
+                Rather than spending years learning a trade or a martial art, you plug a high-density
+                storage chip directly into the neural port — behind the ear for most people, at the
+                base of the neck for anyone with a heavier rig.
+              </p>
+              <p>
+                A skillchip does not teach you facts. It interfaces with the motor cortex itself.
+                Insert a Kung Fu chip and the processor sends micro-electrical impulses down the
+                nervous system, triggering the muscle memory directly, so the body executes complex
+                movement sequences instantly — no prior physical practice, no drilling, no years.
+              </p>
+              <p>
+                What the chip cannot give you is conditioning. The pattern is perfect; the tendons
+                are still yours. Continuum caps sustained execution and the lace will refuse a chip
+                your body is not physically able to survive performing.
+              </p>
+              <dl class="spec">
+                <dt>Port</dt><dd>Retro-auricular, or C2 cervical for heavy rigs</dd>
+                <dt>Path</dt><dd>Direct motor-cortex interface, efferent impulse</dd>
+                <dt>Install</dt><dd>3–8 h, consolidated in the following sleep cycle</dd>
+                <dt>Limit</dt><dd>Three concurrent chips · refuses beyond physical tolerance</dd>
+              </dl>
+            </div>
+
+            <div class="implant__aside">
+              <span class="panel__meta">Available patterns</span>
+              <div class="chip-row" style="margin-top:.8rem">
+                <span class="chip">Kung Fu — full form</span>
+                <span class="chip">Orbital welding</span>
+                <span class="chip">Cantonese</span>
+                <span class="chip">Glider handling</span>
+                <span class="chip">District Sign</span>
+                <span class="chip">Applied mycology</span>
+              </div>
+              <a class="link-arrow link-arrow--cyan" href="#skill-panel" style="margin-top:1.1rem;font-size:.86rem">
+                <span class="link-arrow__icon" aria-hidden="true" style="width:32px;height:32px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+                <span class="link-arrow__text">Install a chip</span>
+              </a>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- ---------- 03 · MOOD REGULATOR ---------- -->
+      <article class="implant reveal" data-implant="mood" style="--accent:var(--gold); --d:180ms">
+        <button class="implant__head" type="button" aria-expanded="false" aria-controls="imp-mood">
+          <span class="implant__no">03</span>
+          <span class="implant__art" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <rect width="64" height="64" fill="#18120a"/>
+              <path d="M32 12v40" stroke="#ffc96b" stroke-width="2" opacity=".5"/>
+              <g fill="none" stroke="#ffc96b" stroke-width="1.6">
+                <path d="M24 20c8 4 8 8 0 12s-8 8 0 12"/>
+                <path d="M40 20c-8 4-8 8 0 12s8 8 0 12"/>
+              </g>
+              <circle cx="32" cy="32" r="6" fill="#ffc96b" opacity=".85">
+                <animate attributeName="opacity" values=".85;.3;.85" dur="2.6s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="32" cy="32" r="11" fill="none" stroke="#ffc96b" stroke-opacity=".4" stroke-dasharray="2 4"/>
+            </svg>
+          </span>
+          <span>
+            <span class="implant__kicker">RGL-Series · Intravascular &amp; spinal</span>
+            <span class="implant__title">Mood tuning</span>
+            <span class="implant__line">
+              Cyberware in the bloodstream and spine that reads your hormones and doses against them
+              in real time.
+            </span>
+          </span>
+          <span class="pill pill--gold implant__state" data-state>Active</span>
+          <span class="implant__chev" aria-hidden="true">+</span>
+        </button>
+
+        <div class="implant__panel" id="imp-mood">
+          <div><div class="implant__body">
+            <div>
+              <p>
+                Cyberware seeded into the bloodstream and along the spine regulates mood as it
+                happens. The implants continuously monitor hormone levels and release targeted
+                synthetic compounds — dopamine, serotonin, an adrenaline boost — either at the press
+                of a button or automatically, the moment they detect extreme stress.
+              </p>
+              <p>
+                Netrunners and solos push it further. The same hardware can selectively mute pain,
+                disable the fear response outright, or hold a state of artificial hyper-focus for the
+                length of a run. It is the difference between working through a crisis and being
+                unable to work at all.
+              </p>
+              <p>
+                Continuum clamps every axis to ±30% of your own baseline with a four-hour decay to
+                neutral. The lace physically cannot hold a mood in place — that limit is what
+                separates tuning from sedation, and it is in the hardware, not the terms of service.
+              </p>
+              <dl class="spec">
+                <dt>Siting</dt><dd>Intravascular reservoir + spinal regulator</dd>
+                <dt>Compounds</dt><dd>Dopamine, serotonin, adrenaline, analgesic</dd>
+                <dt>Trigger</dt><dd>Manual, or automatic on acute stress detection</dd>
+                <dt>Bound</dt><dd>±30% of baseline · decays to neutral in 4 h</dd>
+              </dl>
+            </div>
+
+            <div class="implant__aside">
+              <span class="panel__meta">Quick dose · sends to the tuner</span>
+              <div class="dose-row" id="dose-row">
+                <button class="dose" type="button" data-dose="focus">Hyper-focus</button>
+                <button class="dose" type="button" data-dose="calm">Serotonin</button>
+                <button class="dose" type="button" data-dose="surge">Adrenaline</button>
+                <button class="dose" type="button" data-dose="mute">Mute pain</button>
+              </div>
+              <p style="font-size:.82rem;color:var(--ink-mute);margin:.9rem 0 0">
+                Each preset writes the tuner sliders below. Nothing is committed until you apply it
+                there.
+              </p>
+              <a class="link-arrow link-arrow--gold" href="#mood-panel" style="margin-top:.9rem;font-size:.86rem">
+                <span class="link-arrow__icon" aria-hidden="true" style="width:32px;height:32px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+                <span class="link-arrow__text">Open the tuner</span>
+              </a>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- ---------- 04 · DIAGNOSTIC CHIP ---------- -->
+      <article class="implant reveal" data-implant="health" style="--accent:var(--bio); --d:270ms">
+        <button class="implant__head" type="button" aria-expanded="false" aria-controls="imp-health">
+          <span class="implant__no">04</span>
+          <span class="implant__art" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <rect width="64" height="64" fill="#04120c"/>
+              <path d="M8 34h8l4-9 5 18 5-13 3 6h23" fill="none" stroke="#5cffab" stroke-width="1.8" stroke-linejoin="round">
+                <animate attributeName="stroke-opacity" values=".4;1;.4" dur="2s" repeatCount="indefinite"/>
+              </path>
+              <rect x="20" y="42" width="24" height="12" rx="3" fill="#0d3d2b" stroke="#5cffab" stroke-width="1.4"/>
+              <g fill="#5cffab" opacity=".8">
+                <circle cx="26" cy="48" r="1.8"/><circle cx="32" cy="48" r="1.8"/><circle cx="38" cy="48" r="1.8"/>
+              </g>
+            </svg>
+          </span>
+          <span>
+            <span class="implant__kicker">DGN-Series · Organ-adjacent</span>
+            <span class="implant__title">Health monitoring</span>
+            <span class="implant__line">
+              A chip sitting against the organs, scanning continuously for the things you would
+              otherwise find out too late.
+            </span>
+          </span>
+          <span class="pill pill--bio implant__state" data-state>Active</span>
+          <span class="implant__chev" aria-hidden="true">+</span>
+        </button>
+
+        <div class="implant__panel" id="imp-health">
+          <div><div class="implant__body">
+            <div>
+              <p>
+                A specialised organ-adjacent chip scans without pause: heart rate, blood pressure,
+                oxygen saturation, toxin levels in the blood, and — the one that actually saves
+                lives — internal bleeding, detected by pressure differential long before it becomes
+                symptomatic.
+              </p>
+              <p>
+                Because it sits against the organs rather than on the skin, it is reading the source
+                rather than a proxy. That is why the median warning is fourteen months: it sees the
+                drift while it is still a trend and not yet an event.
+              </p>
+              <p>
+                Anything acute pages a trauma team with your position and your current readings
+                already attached. Anything chronic goes only to you and to the physician you have
+                named — never to an employer, an insurer or the district.
+              </p>
+              <dl class="spec">
+                <dt>Siting</dt><dd>Organ-adjacent, sub-diaphragmatic</dd>
+                <dt>Scans</dt><dd>HR, BP, SpO₂, blood toxins, internal bleed</dd>
+                <dt>Warning</dt><dd>Median 14 months before symptom onset</dd>
+                <dt>Escalation</dt><dd>Acute → trauma team · chronic → you only</dd>
+              </dl>
+            </div>
+
+            <div class="implant__aside">
+              <span class="panel__meta">Continuous scan</span>
+              <div class="vitals" style="margin-top:.9rem" id="vitals">
+                <div class="vital"><span>Heart rate</span><b data-vital="hr">—</b></div>
+                <div class="vital"><span>Blood pressure</span><b data-vital="bp">—</b></div>
+                <div class="vital"><span>Oxygen saturation</span><b data-vital="spo2">—</b></div>
+                <div class="vital"><span>Blood toxins</span><b data-vital="tox">—</b></div>
+                <div class="vital"><span>Internal bleed</span><b data-vital="bleed">—</b></div>
+              </div>
+              <a class="link-arrow" href="#dashboard" style="margin-top:1.1rem;font-size:.86rem">
+                <span class="link-arrow__icon" aria-hidden="true" style="width:32px;height:32px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+                <span class="link-arrow__text">Full telemetry</span>
+              </a>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIVE DASHBOARD ================= -->
+<section class="band band--gold bleed" id="dashboard">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow--gold">Live dashboard</span>
+      <h2>Your lace, right now</h2>
+      <p>
+        A working demonstration of the resident console. Everything here responds — tune your mood,
+        install a skill, run a snapshot, or revoke any capability and watch the console lock it out.
+      </p>
+    </div>
+
+    <!-- ---- vitals ---- -->
+    <div class="panel reveal" style="margin-bottom:1.4rem">
+      <div class="panel__head">
+        <h3 class="panel__title">Neural telemetry</h3>
+        <span class="panel__meta"><span class="badge badge--gold"><i class="dot"></i> Streaming</span> <span id="sl-clock">—</span></span>
+      </div>
+
+      <div class="grid grid--4">
+        <div class="metric">
+          <span class="metric__label">Cognitive load <span class="metric__delta" id="d-load">+0</span></span>
+          <span class="metric__value is-gold" id="m-load">—</span>
+          <div class="bar"><div class="bar__fill is-gold" id="b-load"></div></div>
+        </div>
+        <div class="metric">
+          <span class="metric__label">Lace bandwidth</span>
+          <span class="metric__value is-cyan" id="m-band">—</span>
+          <div class="bar"><div class="bar__fill is-cyan" id="b-band"></div></div>
+        </div>
+        <div class="metric">
+          <span class="metric__label">Cardiac coherence</span>
+          <span class="metric__value is-bio" id="m-heart">—</span>
+          <div class="bar"><div class="bar__fill" id="b-heart"></div></div>
+        </div>
+        <div class="metric">
+          <span class="metric__label">Sleep debt</span>
+          <span class="metric__value is-bio" id="m-sleep">—</span>
+          <div class="bar"><div class="bar__fill" id="b-sleep"></div></div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.6rem">
+        <span class="panel__meta">Cortical activity · rolling 90 s</span>
+        <svg class="spark" id="sl-spark" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true">
+          <path id="sl-line" stroke="#ffc96b"/>
+          <path id="sl-line-2" stroke="#5cffab" opacity=".55"/>
+        </svg>
+      </div>
+
+      <p class="sr-only" id="vitals-a11y" aria-live="off"></p>
+    </div>
+
+    <div class="grid grid--2" style="align-items:start">
+
+      <!-- ---- mood tuning ---- -->
+      <div class="panel reveal" id="mood-panel">
+        <div class="panel__head">
+          <h3 class="panel__title">Mood tuning</h3>
+          <span class="pill pill--gold" id="mood-state">Balanced</span>
+        </div>
+
+        <p style="color:var(--ink-soft); font-size:.94rem">
+          Each axis is bounded to ±30% of your own baseline and decays back to neutral over four hours.
+          Nothing here is permanent, and the lace will refuse a setting your physician has flagged.
+        </p>
+
+        <div class="field">
+          <label for="mood-calm">Calm ↔ Alert <span id="v-calm" style="color:var(--gold)">0</span></label>
+          <input class="slider" type="range" id="mood-calm" min="-30" max="30" value="0" step="1"
+                 aria-describedby="mood-help">
+        </div>
+        <div class="field">
+          <label for="mood-focus">Diffuse ↔ Focused <span id="v-focus" style="color:var(--gold)">0</span></label>
+          <input class="slider" type="range" id="mood-focus" min="-30" max="30" value="0" step="1">
+        </div>
+        <div class="field">
+          <label for="mood-warm">Reserved ↔ Warm <span id="v-warm" style="color:var(--gold)">0</span></label>
+          <input class="slider" type="range" id="mood-warm" min="-30" max="30" value="0" step="1">
+        </div>
+
+        <p id="mood-help" class="panel__meta" style="margin-bottom:1rem">
+          Values are percentage offsets from your personal baseline.
+        </p>
+
+        <div style="display:flex; gap:.7rem; flex-wrap:wrap">
+          <button class="btn btn--gold" type="button" id="mood-apply">Apply tuning</button>
+          <button class="btn btn--ghost" type="button" id="mood-reset">Reset to baseline</button>
+        </div>
+      </div>
+
+      <!-- ---- skill downloads ---- -->
+      <div class="panel reveal" id="skill-panel">
+        <div class="panel__head">
+          <h3 class="panel__title">Skill library</h3>
+          <span class="panel__meta" id="skill-slots">3 slots free</span>
+        </div>
+
+        <div class="field">
+          <label for="skill-pick">Select a pattern</label>
+          <select class="select" id="skill-pick">
+            <option value="cantonese|4.2">Cantonese — conversational · 4.2 h</option>
+            <option value="piano|6.8">Piano — intermediate technique · 6.8 h</option>
+            <option value="welding|3.1">Orbital welding — certified · 3.1 h</option>
+            <option value="signing|5.4">District Sign — fluent · 5.4 h</option>
+            <option value="glider|7.6">Glider handling — solo rated · 7.6 h</option>
+            <option value="mycology|4.9">Applied mycology — deck grade · 4.9 h</option>
+          </select>
+        </div>
+
+        <div style="margin:1rem 0">
+          <div class="metric__label" style="margin-bottom:.4rem">
+            <span id="skill-stage">Idle</span><span id="skill-pct">0%</span>
+          </div>
+          <div class="bar"><div class="bar__fill is-gold" id="skill-bar"></div></div>
+        </div>
+
+        <div style="display:flex; gap:.7rem; flex-wrap:wrap">
+          <button class="btn btn--gold" type="button" id="skill-start">Begin install</button>
+          <button class="btn btn--ghost" type="button" id="skill-cancel" disabled>Cancel</button>
+        </div>
+
+        <div style="margin-top:1.3rem; padding-top:1.1rem; border-top:1px solid var(--line-soft)">
+          <span class="panel__meta">Installed patterns</span>
+          <div class="chip-row" id="skill-installed">
+            <span class="chip">Regional Standard — native</span>
+            <span class="chip">Cycle maintenance — deck grade</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- memory backup ---- -->
+      <div class="panel reveal" id="memory-panel">
+        <div class="panel__head">
+          <h3 class="panel__title">Memory backup</h3>
+          <span class="pill pill--bio" id="mem-state">Current</span>
+        </div>
+
+        <div class="grid grid--2" style="gap:1rem">
+          <div class="metric">
+            <span class="metric__label">Snapshot size</span>
+            <span class="metric__value is-bio" id="mem-size" style="font-size:1.5rem">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Held since</span>
+            <span class="metric__value is-cyan" id="mem-since" style="font-size:1.5rem">—</span>
+          </div>
+        </div>
+
+        <div style="margin:1.2rem 0">
+          <div class="metric__label" style="margin-bottom:.4rem">
+            <span id="mem-stage">Last snapshot complete</span><span id="mem-pct">100%</span>
+          </div>
+          <div class="bar"><div class="bar__fill" id="mem-bar" style="width:100%"></div></div>
+        </div>
+
+        <p style="color:var(--ink-soft); font-size:.92rem">
+          Snapshots are encrypted on the lace before they leave your skull. Continuum holds ciphertext
+          and no key — a restore is impossible without you present and consenting.
+        </p>
+
+        <button class="btn" type="button" id="mem-run">Run snapshot now</button>
+      </div>
+
+      <!-- ---- consent ---- -->
+      <div class="panel reveal" id="consent-panel">
+        <div class="panel__head">
+          <h3 class="panel__title">Consent controls</h3>
+          <span class="panel__meta">Revocable at any moment</span>
+        </div>
+
+        <p style="color:var(--ink-soft); font-size:.94rem">
+          Every capability is independently switchable. Turn one off here and the console locks it
+          immediately — no confirmation, no delay, no retention period.
+        </p>
+
+        <div class="grid" style="gap:.9rem">
+          <label class="switch" for="c-mood">
+            <input type="checkbox" id="c-mood" data-cap="mood" checked>
+            <span class="switch__track" aria-hidden="true"></span>
+            <span>Mood tuning</span>
+          </label>
+          <label class="switch" for="c-skill">
+            <input type="checkbox" id="c-skill" data-cap="skill" checked>
+            <span class="switch__track" aria-hidden="true"></span>
+            <span>Skill downloads</span>
+          </label>
+          <label class="switch" for="c-mem">
+            <input type="checkbox" id="c-mem" data-cap="memory" checked>
+            <span class="switch__track" aria-hidden="true"></span>
+            <span>Memory backup</span>
+          </label>
+          <label class="switch" for="c-health">
+            <input type="checkbox" id="c-health" data-cap="health" checked>
+            <span class="switch__track" aria-hidden="true"></span>
+            <span>Health monitoring</span>
+          </label>
+        </div>
+
+        <p class="form-status is-visible" id="consent-status" role="status" aria-live="polite"
+           style="margin-top:1.2rem">All four capabilities are active.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HEALTH / ETHICS ================= -->
+<section class="section" id="ethics">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow--gold">The charter</span>
+      <h2>What we will not build</h2>
+      <p>SynapseLink is the most invasive thing Continuum has ever made. These limits are written into the hardware, not the terms of service.</p>
+    </div>
+
+    <div class="acc reveal">
+      <div class="acc__item">
+        <h3 style="margin:0"><button class="acc__btn" type="button" aria-expanded="false">
+          No writing without consent <span class="acc__icon" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="acc__panel"><div><p>The lace can read continuously but can only write when you have physically confirmed the action at the console. There is no remote write path — not for us, not for a physician, not for the district.</p></div></div>
+      </div>
+      <div class="acc__item">
+        <h3 style="margin:0"><button class="acc__btn" type="button" aria-expanded="false">
+          No memory editing, ever <span class="acc__icon" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="acc__panel"><div><p>Snapshots can be restored whole or not at all. Selective deletion or alteration of episodic memory is not implemented and will not be. The restore path is append-only by construction.</p></div></div>
+      </div>
+      <div class="acc__item">
+        <h3 style="margin:0"><button class="acc__btn" type="button" aria-expanded="false">
+          No employer or state access <span class="acc__icon" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="acc__panel"><div><p>Lace telemetry is not admissible, purchasable or subpoenable within the district. Attempting to condition employment, housing or transit on lace data is a charter violation with automatic penalty.</p></div></div>
+      </div>
+      <div class="acc__item">
+        <h3 style="margin:0"><button class="acc__btn" type="button" aria-expanded="false">
+          No unbounded mood control <span class="acc__icon" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="acc__panel"><div><p>Tuning is clamped to ±30% of your own baseline and decays to neutral within four hours. The lace physically cannot hold a mood in place, which is what separates tuning from sedation.</p></div></div>
+      </div>
+      <div class="acc__item">
+        <h3 style="margin:0"><button class="acc__btn" type="button" aria-expanded="false">
+          Removal on request <span class="acc__icon" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="acc__panel"><div><p>Explantation is a ninety-minute procedure available on demand, free, with no waiting period and no exit interview. 1,144 residents have taken it. That number is published quarterly.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONSULTATION ================= -->
+<section class="section" id="consult">
+  <div class="shell">
+    <div class="split">
+      <div class="split__side reveal">
+        <span class="eyebrow eyebrow--gold">Consultation</span>
+        <h2>Book a session</h2>
+        <p>
+          Every lace begins with a two-hour consultation and a neuroethics review. Nothing is implanted
+          on the first visit, and no consultation obliges you to proceed.
+        </p>
+        <div class="chip-row">
+          <span class="chip">No cost</span>
+          <span class="chip">No obligation</span>
+          <span class="chip">Independent ethics review</span>
+          <span class="chip">Explantation on demand</span>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <form id="consult-form" data-validate novalidate
+              data-success="Consultation request received. A neuroethics liaison will confirm your session within one working cycle."
+              data-toast="Consultation request filed."
+              aria-labelledby="consult-title">
+          <h3 class="panel__title" id="consult-title" style="margin-bottom:1.4rem">Consultation request</h3>
+
+          <div class="field">
+            <label for="cs-name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="cs-name" name="name" type="text" autocomplete="name" required
+                   minlength="2" placeholder="Ada Okonjo" aria-describedby="cs-name-err">
+            <p class="field__error" id="cs-name-err" role="alert"></p>
+          </div>
+
+          <div class="grid grid--2" style="gap:0 1rem">
+            <div class="field">
+              <label for="cs-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="cs-email" name="email" type="email" autocomplete="email" required
+                     data-rule="email" placeholder="you@continuum.city" aria-describedby="cs-email-err">
+              <p class="field__error" id="cs-email-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="cs-phone">Contact number</label>
+              <input class="input" id="cs-phone" name="phone" type="tel" autocomplete="tel"
+                     data-rule="phone" placeholder="+00 7000 118 402" aria-describedby="cs-phone-err">
+              <p class="field__error" id="cs-phone-err" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cs-interest">Primary interest <span class="req" aria-hidden="true">*</span></label>
+            <select class="select" id="cs-interest" name="interest" required aria-describedby="cs-interest-err">
+              <option value="">Select…</option>
+              <option>Memory backup</option>
+              <option>Skill downloads</option>
+              <option>Mood tuning</option>
+              <option>Health monitoring</option>
+              <option>General consultation</option>
+              <option>Explantation</option>
+            </select>
+            <p class="field__error" id="cs-interest-err" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="cs-note">Questions or concerns</label>
+            <textarea class="textarea" id="cs-note" name="message" style="min-height:110px"
+                      placeholder="Anything you'd like the ethics liaison to address first…"></textarea>
+          </div>
+
+          <div class="field">
+            <label class="switch" for="cs-consent">
+              <input type="checkbox" id="cs-consent" name="consent" required
+                     data-required-msg="We need your consent before booking a session.">
+              <span class="switch__track" aria-hidden="true"></span>
+              <span>I have read the consent charter and agree to an independent ethics review.</span>
+            </label>
+            <p class="field__error" id="cs-consent-err" role="alert"></p>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">
+            Request consultation <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="band bleed">
+  <div class="shell" style="text-align:center">
+    <div class="statement reveal">
+      <span class="eyebrow" style="justify-content:center">Next</span>
+      <p class="statement__lead">A thread is only useful if it leads somewhere.</p>
+      <p class="statement__body">SynapseLink runs on the district's own mesh — the same towers that grow its food and the same network that moves it.</p>
+      <div style="display:flex; gap:2rem; justify-content:center; flex-wrap:wrap; margin-top:2rem">
+        <a class="link-arrow" href="bloomgrid.html">
+          <span class="link-arrow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+          <span class="link-arrow__text">Discover Bloomgrid</span>
+        </a>
+        <a class="link-arrow link-arrow--cyan" href="neon-transit.html">
+          <span class="link-arrow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+          <span class="link-arrow__text">Discover Neon Transit</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:1rem">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="10" fill="none" stroke="#5cffab" stroke-width="1.6" opacity=".85"/>
+            <circle cx="16" cy="16" r="5"  fill="none" stroke="#4de8ff" stroke-width="1.4" opacity=".9"/>
+            <circle cx="16" cy="6"  r="2.6" fill="#ffc96b"/>
+          </svg>
+          Continuum
+        </a>
+        <p class="footer__note">A living city, an autonomous network and a neural thread — operating as one organism.</p>
+      </div>
+      <div><h4>Systems</h4><ul>
+        <li><a href="bloomgrid.html">Bloomgrid</a></li>
+        <li><a href="neon-transit.html">Neon Transit</a></li>
+        <li><a href="synapselink.html">SynapseLink</a></li>
+      </ul></div>
+      <div><h4>This page</h4><ul>
+        <li><a href="#dashboard">Live dashboard</a></li>
+        <li><a href="#ethics">Consent charter</a></li>
+        <li><a href="#consult">Book a consultation</a></li>
+      </ul></div>
+      <div><h4>District</h4><ul>
+        <li><a href="index.html#contact">Contact relay</a></li>
+        <li><a href="about.html#pulse">Live pulse</a></li>
+        <li><a href="explore.html">Explore services</a></li>
+      </ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year></span> Continuum Initiative · District 07</span>
+      <span>Speculative fiction. Everything here is imagined.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="synapse.js"></script>
+</body>
+</html>
